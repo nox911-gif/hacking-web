@@ -3,1141 +3,816 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101014">
-<title>NOX HACK | أدوات الأمن السيبراني</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>NOX HACK</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
 :root {
-    --bg: #0b0b0e;
-    --panel: #121216;
-    --panel2: #19191f;
-    --border: #292830;
-    --text: #eeeeF4;
-    --muted: #92919f;
-    --purple: #9b83dc;
-    --purple2: #7860b9;
-    --success: #65c99a;
-    --danger: #e47c83;
+  --bg: #101010;
+  --panel: #171717;
+  --text: #65c99a;
+  --accent: #65c99a;
+  --muted: #888;
+  --line: #292929;
+  --font: 15px;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Cairo', sans-serif;
-    min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: var(--font);
+  min-height: 100vh;
 }
 
-button, input, textarea {
-    font-family: inherit;
+button, input, textarea, select {
+  font: inherit;
 }
 
 button {
-    cursor: pointer;
-}
-
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    width: 255px;
-    background: #101014;
-    border-left: 1px solid var(--border);
-    padding: 24px 16px;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
-    overflow-y: auto;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 5px 8px 27px;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo-icon {
-    width: 42px;
-    height: 42px;
-    background: #282238;
-    color: #c4adff;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-    font-weight: 800;
-}
-
-.logo h2 {
-    font-size: 19px;
-    letter-spacing: 1px;
-}
-
-.logo small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.menu-title {
-    color: #777582;
-    font-size: 11px;
-    padding: 24px 10px 10px;
-}
-
-.nav-btn {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    margin-bottom: 5px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #aaa9b6;
-    border-radius: 9px;
-    text-align: right;
-    font-size: 13px;
-    transition: .2s;
-}
-
-.nav-btn:hover, .nav-btn.active {
-    background: #201b2c;
-    color: #c7b3ff;
-    border-color: #393047;
-}
-
-.nav-icon {
-    font-size: 17px;
-    width: 23px;
-    text-align: center;
-}
-
-.sidebar-footer {
-    position: absolute;
-    bottom: 20px;
-    right: 16px;
-    left: 16px;
-    color: #777582;
-    font-size: 11px;
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-}
-
-.main {
-    margin-right: 255px;
-    width: calc(100% - 255px);
-    padding: 30px;
+  cursor: pointer;
 }
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
+  height: 48px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-.topbar h2 {
-    font-size: 20px;
+.brand {
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.status {
-    background: #14231c;
-    color: #77d7a8;
-    padding: 6px 13px;
-    border-radius: 20px;
-    font-size: 11px;
+.window-dots {
+  direction: ltr;
+  display: flex;
+  gap: 6px;
 }
 
-.mobile-menu {
-    display: none;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: white;
-    border-radius: 8px;
-    padding: 8px 12px;
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
 }
 
-.welcome {
-    background: linear-gradient(110deg, #191621, #121216 75%);
-    border: 1px solid #342b45;
-    border-radius: 16px;
-    padding: 28px;
-    margin-bottom: 30px;
-    position: relative;
-    overflow: hidden;
+.dot:nth-child(1) { background: #e06c75; }
+.dot:nth-child(2) { background: #e5c07b; }
+.dot:nth-child(3) { background: #98c379; }
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
 }
 
-.welcome:after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    background: #8c70ce;
-    filter: blur(110px);
-    opacity: .15;
-    left: 20px;
-    top: -80px;
+.header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+  margin-bottom: 18px;
 }
 
-.welcome h1 {
-    font-size: 25px;
-    margin-bottom: 7px;
+.header h1 {
+  font-size: 23px;
+  margin: 0 0 8px;
 }
 
-.welcome h1 span {
-    color: #b59af4;
+.green {
+  color: var(--accent);
 }
 
-.welcome p {
-    color: var(--muted);
-    font-size: 13px;
+.muted {
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 28px 0 16px;
+.prompt {
+  color: var(--accent);
+  margin: 12px 0;
+  font-size: 13px;
 }
 
-.section-heading h3 {
-    font-size: 16px;
+.section-title {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.section-heading small {
-    color: var(--muted);
+.tool-list {
+  margin-bottom: 22px;
 }
 
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+.tool {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-align: right;
+  transition: background .15s;
 }
 
-.tool-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 20px;
-    border-radius: 13px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.tool-card:hover {
-    border-color: #76619f;
-    transform: translateY(-3px);
-    background: #18151e;
+.tool:hover, .tool.active {
+  background: var(--panel);
 }
 
 .tool-icon {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    background: #252033;
-    border-radius: 11px;
-    font-size: 20px;
-    margin-bottom: 16px;
+  width: 28px;
+  text-align: center;
+  color: var(--accent);
 }
 
-.tool-card h4 {
-    font-size: 14px;
-    margin-bottom: 6px;
+.tool-info {
+  flex: 1;
 }
 
-.tool-card p {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.8;
+.tool-name {
+  display: block;
+  font-weight: bold;
 }
 
-.page {
-    display: none;
+.tool-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
 }
 
-.page.active {
-    display: block;
+.arrow {
+  color: var(--muted);
 }
 
-.panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 22px;
-    border-radius: 13px;
-    margin-top: 15px;
+#workspace {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 15px;
 }
 
-.panel h3 {
-    font-size: 16px;
-    margin-bottom: 7px;
+.workspace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-.description {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 20px;
+.workspace-head h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.close-btn {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
 }
 
 .field {
-    margin-bottom: 16px;
+  margin: 14px 0;
 }
 
-.field label {
-    display: block;
-    font-size: 12px;
-    color: #c4c2d0;
-    margin-bottom: 8px;
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
 }
 
-.field input, .field textarea {
-    width: 100%;
-    background: #0c0c10;
-    border: 1px solid #303039;
-    outline: none;
-    padding: 13px;
-    border-radius: 8px;
-    color: white;
-    font-size: 13px;
-    direction: auto;
+input, textarea, select {
+  width: 100%;
+  background: #090909;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 12px;
+  outline: none;
+  border-radius: 0;
 }
 
-.field input:focus, .field textarea:focus {
-    border-color: var(--purple);
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
 }
 
-.field textarea {
-    min-height: 130px;
-    resize: vertical;
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  direction: ltr;
+  text-align: left;
 }
 
-.action-btn {
-    background: #8069b5;
-    border: none;
-    color: white;
-    border-radius: 8px;
-    padding: 11px 20px;
-    font-size: 12px;
-    transition: .2s;
+.action {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 15px;
+  margin: 5px 4px 5px 0;
 }
 
-.action-btn:hover {
-    background: #9980d2;
+.action:hover {
+  background: var(--accent);
+  color: #101010;
 }
 
-.secondary-btn {
-    background: #22212a;
-    border: 1px solid #383542;
-    color: #d6c9f8;
-    border-radius: 8px;
-    padding: 10px 17px;
-    font-size: 12px;
+.output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #090909;
+  border-right: 2px solid var(--accent);
+  padding: 13px;
+  margin-top: 15px;
+  min-height: 45px;
+  color: var(--text);
+  direction: ltr;
+  text-align: left;
+  font-size: 13px;
 }
 
-.result {
-    display: none;
-    margin-top: 18px;
-    background: #0c0c10;
-    border: 1px solid #303039;
-    padding: 17px;
-    border-radius: 9px;
-    font-size: 12px;
-    overflow-wrap: anywhere;
+.output:empty {
+  display: none;
 }
 
-.result.show {
-    display: block;
+.status {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.result-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid #292830;
+.settings {
+  display: none;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 15px;
 }
 
-.result-row:last-child {
-    border-bottom: none;
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
 }
 
-.result-row span:first-child {
-    color: var(--muted);
+.settings-row label {
+  flex: 1;
+  margin: 0;
 }
 
-.result-row span:last-child {
-    text-align: left;
-    direction: ltr;
-    max-width: 65%;
+.settings-row input[type=color] {
+  width: 55px;
+  height: 35px;
+  padding: 2px;
 }
 
-pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    color: #c9b6f5;
-    direction: ltr;
-    text-align: left;
-    line-height: 1.8;
-}
-
-.status-message {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-.strength-bar {
-    height: 7px;
-    background: #292830;
-    border-radius: 10px;
-    margin: 13px 0;
-    overflow: hidden;
-}
-
-.strength-fill {
-    height: 100%;
-    width: 0;
-    background: var(--purple);
-    transition: .3s;
-}
-
-.builder-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin: 12px 0;
+.history-line {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 iframe {
-    width: 100%;
-    height: 320px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 9px;
+  width: 100%;
+  height: 300px;
+  background: white;
+  border: 1px solid var(--line);
+  margin-top: 12px;
 }
 
-.footer {
-    text-align: center;
-    color: #686775;
-    font-size: 11px;
-    margin-top: 50px;
-    padding: 20px;
+footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  margin-top: 35px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-@media(max-width: 1000px) {
-    .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 700px) {
-    .sidebar {
-        transform: translateX(105%);
-        transition: .25s;
-        box-shadow: none;
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-        box-shadow: 0 0 0 100vw #0009;
-    }
-
-    .main {
-        width: 100%;
-        margin-right: 0;
-        padding: 17px;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-
-    .topbar {
-        gap: 10px;
-        margin-bottom: 24px;
-    }
-
-    .topbar h2 {
-        font-size: 17px;
-    }
-
-    .welcome {
-        padding: 21px;
-    }
-
-    .welcome h1 {
-        font-size: 21px;
-    }
-
-    .tools-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .tool-card {
-        padding: 14px;
-    }
-
-    .tool-card h4 {
-        font-size: 12px;
-    }
-
-    .tool-card p {
-        font-size: 10px;
-    }
-
-    .panel {
-        padding: 16px;
-    }
-
-    .sidebar-footer {
-        position: static;
-        margin-top: 35px;
-    }
-}
-
-@media(max-width: 350px) {
-    .tools-grid {
-        grid-template-columns: 1fr;
-    }
+@media(max-width: 500px) {
+  main { padding: 13px; }
+  .header h1 { font-size: 20px; }
+  .tool { padding: 15px 5px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="layout">
-
-<aside class="sidebar" id="sidebar">
-
-    <div class="logo">
-        <div class="logo-icon">N</div>
-        <div>
-            <h2>NOX HACK</h2>
-            <small>أدوات الأمن السيبراني</small>
-        </div>
-    </div>
-
-    <div class="menu-title">القائمة الرئيسية</div>
-
-    <button class="nav-btn active" data-page="home">
-        <span class="nav-icon">⌂</span> الرئيسية
-    </button>
-
-    <div class="menu-title">أدوات الشبكات</div>
-
-    <button class="nav-btn" data-page="ip">
-        <span class="nav-icon">◈</span> معلومات IP
-    </button>
-
-    <button class="nav-btn" data-page="dns">
-        <span class="nav-icon">◎</span> DNS Lookup
-    </button>
-
-    <button class="nav-btn" data-page="domain">
-        <span class="nav-icon">⌕</span> تحليل النطاق
-    </button>
-
-    <div class="menu-title">أدوات التشفير</div>
-
-    <button class="nav-btn" data-page="password">
-        <span class="nav-icon">♙</span> قوة كلمات المرور
-    </button>
-
-    <button class="nav-btn" data-page="base64">
-        <span class="nav-icon">⌘</span> Base64
-    </button>
-
-    <div class="menu-title">إنشاء المواقع</div>
-
-    <button class="nav-btn" data-page="flask">
-        <span class="nav-icon">⌬</span> منشئ Flask
-    </button>
-
-    <button class="nav-btn" data-page="html">
-        <span class="nav-icon">▤</span> منشئ HTML
-    </button>
-
-    <div class="sidebar-footer">
-        NOX © 2026 — جميع الحقوق محفوظة
-    </div>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-        <button class="mobile-menu" id="menuToggle">☰</button>
-        <h2 id="pageTitle">لوحة التحكم</h2>
-    </div>
-    <div class="status">● النظام جاهز</div>
-</header>
-
-<!-- الرئيسية -->
-<section class="page active" id="home">
-
-    <div class="welcome">
-        <h1>مرحباً بك في <span>NOX HACK</span></h1>
-        <p>منصة أدوات تقنية وأمن سيبراني في مكان واحد.</p>
-    </div>
-
-    <div class="section-heading">
-        <h3>أدوات الشبكات</h3>
-        <small>03 أدوات</small>
-    </div>
-
-    <div class="tools-grid">
-        <div class="tool-card" data-open="ip">
-            <div class="tool-icon">◈</div>
-            <h4>معلومات IP</h4>
-            <p>عرض معلومات عنوان IP والموقع التقريبي.</p>
-        </div>
-
-        <div class="tool-card" data-open="dns">
-            <div class="tool-icon">◎</div>
-            <h4>DNS Lookup</h4>
-            <p>استخراج سجلات DNS للنطاقات.</p>
-        </div>
-
-        <div class="tool-card" data-open="domain">
-            <div class="tool-icon">⌕</div>
-            <h4>تحليل النطاق</h4>
-            <p>عرض بيانات تسجيل النطاق وتواريخ التسجيل.</p>
-        </div>
-    </div>
-
-    <div class="section-heading">
-        <h3>أدوات أخرى</h3>
-        <small>04 أدوات</small>
-    </div>
-
-    <div class="tools-grid">
-        <div class="tool-card" data-open="password">
-            <div class="tool-icon">♙</div>
-            <h4>قوة كلمات المرور</h4>
-            <p>تقييم قوة كلمة المرور محلياً.</p>
-        </div>
-
-        <div class="tool-card" data-open="base64">
-            <div class="tool-icon">⌘</div>
-            <h4>Base64</h4>
-            <p>تشفير وفك تشفير النصوص.</p>
-        </div>
-
-        <div class="tool-card" data-open="flask">
-            <div class="tool-icon">⌬</div>
-            <h4>منشئ Flask</h4>
-            <p>إنشاء مشروع Python Flask وتنزيله.</p>
-        </div>
-
-        <div class="tool-card" data-open="html">
-            <div class="tool-icon">▤</div>
-            <h4>منشئ HTML</h4>
-            <p>كتابة صفحات HTML ومعاينتها.</p>
-        </div>
-    </div>
-
-</section>
-
-<!-- IP -->
-<section class="page" id="ip">
-    <div class="panel">
-        <h3>معلومات IP</h3>
-        <p class="description">اعرض معلومات عنوان IP العام.</p>
-
-        <div class="field">
-            <label>عنوان IP (اتركه فارغاً لعنوانك العام)</label>
-            <input id="ipInput" placeholder="مثال: 8.8.8.8" dir="ltr">
-        </div>
-
-        <button class="action-btn" onclick="lookupIP()">بدء الفحص</button>
-        <div class="result" id="ipResult"></div>
-    </div>
-</section>
-
-<!-- DNS -->
-<section class="page" id="dns">
-    <div class="panel">
-        <h3>DNS Lookup</h3>
-        <p class="description">استخراج سجلات DNS لنطاق عام.</p>
-
-        <div class="field">
-            <label>اسم النطاق</label>
-            <input id="dnsInput" placeholder="example.com" dir="ltr">
-        </div>
-
-        <button class="action-btn" onclick="lookupDNS()">فحص DNS</button>
-        <div class="result" id="dnsResult"></div>
-    </div>
-</section>
-
-<!-- DOMAIN -->
-<section class="page" id="domain">
-    <div class="panel">
-        <h3>تحليل النطاق</h3>
-        <p class="description">عرض معلومات تسجيل النطاق المتاحة.</p>
-
-        <div class="field">
-            <label>اسم النطاق</label>
-            <input id="domainInput" placeholder="example.com" dir="ltr">
-        </div>
-
-        <button class="action-btn" onclick="lookupDomain()">تحليل النطاق</button>
-        <div class="result" id="domainResult"></div>
-    </div>
-</section>
-
-<!-- PASSWORD -->
-<section class="page" id="password">
-    <div class="panel">
-        <h3>فحص قوة كلمة المرور</h3>
-        <p class="description">يتم الفحص محلياً داخل متصفحك ولا تُرسل كلمة المرور للخادم.</p>
-
-        <div class="field">
-            <label>كلمة المرور</label>
-            <input id="passwordInput" type="password" placeholder="أدخل كلمة المرور">
-        </div>
-
-        <button class="action-btn" onclick="checkPassword()">تحليل القوة</button>
-
-        <div class="result" id="passwordResult">
-            <h3 id="passwordLevel"></h3>
-            <div class="strength-bar">
-                <div class="strength-fill" id="strengthFill"></div>
-            </div>
-            <p id="passwordDetails" class="description"></p>
-        </div>
-    </div>
-</section>
-
-<!-- BASE64 -->
-<section class="page" id="base64">
-    <div class="panel">
-        <h3>Base64 Encoder / Decoder</h3>
-        <p class="description">تحويل النصوص من وإلى Base64. هذه طريقة ترميز وليست تشفيراً آمناً.</p>
-
-        <div class="field">
-            <label>النص</label>
-            <textarea id="baseInput" placeholder="اكتب النص هنا..."></textarea>
-        </div>
-
-        <div class="builder-actions">
-            <button class="action-btn" onclick="encodeBase64()">ترميز</button>
-            <button class="secondary-btn" onclick="decodeBase64()">فك الترميز</button>
-            <button class="secondary-btn" onclick="clearBase64()">مسح</button>
-        </div>
-
-        <div class="result" id="baseResult">
-            <pre id="baseOutput"></pre>
-            <button class="secondary-btn" onclick="copyBase64()">نسخ النتيجة</button>
-        </div>
-    </div>
-</section>
-
-<!-- FLASK -->
-<section class="page" id="flask">
-    <div class="panel">
-        <h3>منشئ مواقع Flask</h3>
-        <p class="description">أنشئ مشروع Flask ابتدائياً ونزّله كملف ZIP.</p>
-
-        <div class="field">
-            <label>اسم المشروع</label>
-            <input id="flaskName" value="nox_site" dir="ltr">
-        </div>
-
-        <div class="field">
-            <label>عنوان الموقع</label>
-            <input id="flaskTitle" value="مرحباً بك في موقعي">
-        </div>
-
-        <button class="action-btn" onclick="createFlask()">إنشاء المشروع وتنزيله</button>
-        <p class="status-message" id="flaskStatus"></p>
-    </div>
-</section>
-
-<!-- HTML -->
-<section class="page" id="html">
-    <div class="panel">
-        <h3>منشئ HTML</h3>
-        <p class="description">اكتب HTML واعرض النتيجة مباشرة داخل معاينة معزولة.</p>
-
-        <div class="field">
-            <label>كود HTML</label>
-            <textarea id="htmlCode" dir="ltr" spellcheck="false"><!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<title>موقعي</title>
-<style>
-body {
-    background: #101014;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    padding: 60px;
-}
-h1 { color: #a78bfa; }
-</style>
-</head>
-<body>
-<h1>مرحباً بك!</h1>
-<p>هذا أول موقع لي.</p>
-</body>
-</html></textarea>
-        </div>
-
-        <div class="builder-actions">
-            <button class="action-btn" onclick="previewHTML()">معاينة الموقع</button>
-            <button class="secondary-btn" onclick="downloadHTML()">تنزيل HTML</button>
-        </div>
-
-        <div style="margin-top:20px">
-            <h4 style="margin-bottom:12px">المعاينة</h4>
-            <iframe id="htmlPreview" sandbox=""></iframe>
-        </div>
-    </div>
-</section>
-
-<div class="footer">
-    NOX HACK © 2026 — جميع الحقوق محفوظة
+<div class="topbar">
+  <div class="brand">NOX<span class="green">_HACK</span></div>
+  <div class="window-dots">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
 </div>
+
+<main>
+
+  <div class="header">
+    <h1>NOX HACK <span class="green">v2.0</span></h1>
+    <div class="muted">منصة أدوات الشبكات والأمن الرقمي</div>
+    <div class="prompt">root@nox:~# اختر إحدى الأدوات</div>
+  </div>
+
+  <div class="section-title">[ SYSTEM TOOLS ]</div>
+
+  <div class="tool-list">
+
+    <button class="tool" onclick="openTool('ip',this)">
+      <span class="tool-icon">◈</span>
+      <span class="tool-info">
+        <span class="tool-name">IP LOOKUP</span>
+        <span class="tool-desc">معلومات عنوان IP العام</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="openTool('dns',this)">
+      <span class="tool-icon">⌘</span>
+      <span class="tool-info">
+        <span class="tool-name">DNS LOOKUP</span>
+        <span class="tool-desc">استعلام سجلات DNS للنطاق</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="openTool('domain',this)">
+      <span class="tool-icon">◎</span>
+      <span class="tool-info">
+        <span class="tool-name">DOMAIN INFO</span>
+        <span class="tool-desc">تحليل معلومات النطاق وWHOIS</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="openTool('password',this)">
+      <span class="tool-icon">▣</span>
+      <span class="tool-info">
+        <span class="tool-name">PASSWORD CHECK</span>
+        <span class="tool-desc">تحليل قوة كلمة المرور محلياً</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="openTool('base64',this)">
+      <span class="tool-icon">⌗</span>
+      <span class="tool-info">
+        <span class="tool-name">BASE64</span>
+        <span class="tool-desc">ترميز وفك ترميز النصوص</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+  </div>
+
+  <div class="section-title">[ DEVELOPMENT TOOLS ]</div>
+
+  <div class="tool-list">
+    <button class="tool" onclick="openTool('html',this)">
+      <span class="tool-icon">⌘</span>
+      <span class="tool-info">
+        <span class="tool-name">HTML BUILDER</span>
+        <span class="tool-desc">إنشاء ومعاينة صفحات HTML</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+  </div>
+
+  <div class="section-title">[ SYSTEM ]</div>
+
+  <div class="tool-list">
+    <button class="tool" onclick="openTool('history',this)">
+      <span class="tool-icon">◷</span>
+      <span class="tool-info">
+        <span class="tool-name">HISTORY</span>
+        <span class="tool-desc">سجل العمليات السابقة</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="toggleSettings()">
+      <span class="tool-icon">⚙</span>
+      <span class="tool-info">
+        <span class="tool-name">SETTINGS</span>
+        <span class="tool-desc">تخصيص ألوان الواجهة والخط</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+  </div>
+
+  <section id="workspace">
+    <div class="workspace-head">
+      <h2 id="workspaceTitle">TOOL</h2>
+      <button class="close-btn" onclick="closeTool()">إغلاق ×</button>
+    </div>
+    <div id="toolContent"></div>
+    <div id="output" class="output"></div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section id="settings" class="settings">
+    <div class="section-title">[ APPEARANCE SETTINGS ]</div>
+
+    <div class="settings-row">
+      <label for="bgColor">لون الخلفية</label>
+      <input type="color" id="bgColor" value="#101010">
+    </div>
+
+    <div class="settings-row">
+      <label for="textColor">لون النص</label>
+      <input type="color" id="textColor" value="#65c99a">
+    </div>
+
+    <div class="settings-row">
+      <label for="accentColor">لون الأزرار والمؤشرات</label>
+      <input type="color" id="accentColor" value="#65c99a">
+    </div>
+
+    <div class="settings-row">
+      <label for="fontSize">حجم الخط</label>
+      <select id="fontSize">
+        <option value="13px">صغير</option>
+        <option value="15px" selected>متوسط</option>
+        <option value="17px">كبير</option>
+        <option value="19px">كبير جداً</option>
+      </select>
+    </div>
+
+    <button class="action" onclick="saveSettings()">حفظ الإعدادات</button>
+    <button class="action" onclick="resetSettings()">استعادة الافتراضي</button>
+  </section>
+
+  <footer>
+    NOX HACK © 2026 — أدوات تعليمية ومعلوماتية
+  </footer>
 
 </main>
-</div>
 
 <script>
-const titles = {
-    home: "لوحة التحكم",
-    ip: "معلومات IP",
-    dns: "DNS Lookup",
-    domain: "تحليل النطاق",
-    password: "قوة كلمات المرور",
-    base64: "Base64",
-    flask: "منشئ Flask",
-    html: "منشئ HTML"
+const $ = id => document.getElementById(id);
+
+const toolNames = {
+  ip: "IP LOOKUP",
+  dns: "DNS LOOKUP",
+  domain: "DOMAIN INFO",
+  password: "PASSWORD CHECK",
+  base64: "BASE64",
+  html: "HTML BUILDER",
+  history: "HISTORY"
 };
 
-function openPage(name) {
-    document.querySelectorAll(".page").forEach(p => {
-        p.classList.remove("active");
-    });
+let historyItems = JSON.parse(localStorage.getItem("nox_history") || "[]");
 
-    document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.page === name);
-    });
+function saveHistory(name) {
+  historyItems.unshift({
+    name,
+    time: new Date().toLocaleString("ar-SA")
+  });
 
-    const page = document.getElementById(name);
-    if (!page) return;
-
-    page.classList.add("active");
-    document.getElementById("pageTitle").textContent = titles[name];
-    document.getElementById("sidebar").classList.remove("open");
-    window.scrollTo(0, 0);
+  historyItems = historyItems.slice(0, 100);
+  localStorage.setItem("nox_history", JSON.stringify(historyItems));
 }
 
-document.querySelectorAll("[data-page]").forEach(btn => {
-    btn.addEventListener("click", () => openPage(btn.dataset.page));
-});
-
-document.querySelectorAll("[data-open]").forEach(card => {
-    card.addEventListener("click", () => openPage(card.dataset.open));
-});
-
-document.getElementById("menuToggle").onclick = () => {
-    document.getElementById("sidebar").classList.toggle("open");
-};
-
-async function api(path) {
-    const response = await fetch(path);
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.error || "حدث خطأ أثناء الفحص");
-    }
-
-    return data;
+function showOutput(value) {
+  $("output").textContent =
+    typeof value === "string" ? value : JSON.stringify(value, null, 2);
 }
 
-function showResult(id, content) {
-    const element = document.getElementById(id);
-    element.innerHTML = content;
-    element.classList.add("show");
+function setStatus(value) {
+  $("status").textContent = value || "";
 }
 
-function escapeHTML(value) {
-    return String(value ?? "غير متوفر").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function closeTool() {
+  $("workspace").style.display = "none";
+  $("toolContent").innerHTML = "";
+  $("output").textContent = "";
+  $("status").textContent = "";
+  document.querySelectorAll(".tool").forEach(x => x.classList.remove("active"));
 }
 
-function row(label, value) {
-    return `<div class="result-row">
-        <span>${escapeHTML(label)}</span>
-        <span>${escapeHTML(value)}</span>
-    </div>`;
+function openTool(name, button) {
+  closeTool();
+
+  $("workspace").style.display = "block";
+  $("workspaceTitle").textContent = toolNames[name] || name;
+  if (button) button.classList.add("active");
+
+  const content = $("toolContent");
+
+  if (name === "ip") {
+    content.innerHTML = `
+      <div class="field">
+        <label>عنوان IP (اتركه فارغاً لمعرفة عنوانك العام)</label>
+        <input id="ipInput" placeholder="مثال: 8.8.8.8" dir="ltr">
+      </div>
+      <button class="action" onclick="lookupIP()">بدء الفحص</button>`;
+  }
+
+  if (name === "dns") {
+    content.innerHTML = `
+      <div class="field">
+        <label>اسم النطاق</label>
+        <input id="dnsInput" placeholder="example.com" dir="ltr">
+      </div>
+      <button class="action" onclick="lookupDNS()">استعلام DNS</button>`;
+  }
+
+  if (name === "domain") {
+    content.innerHTML = `
+      <div class="field">
+        <label>اسم النطاق</label>
+        <input id="domainInput" placeholder="example.com" dir="ltr">
+      </div>
+      <button class="action" onclick="lookupDomain()">تحليل النطاق</button>`;
+  }
+
+  if (name === "password") {
+    content.innerHTML = `
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input id="passwordInput" type="password" placeholder="اكتب كلمة المرور">
+      </div>
+      <button class="action" onclick="checkPassword()">تحليل القوة</button>
+      <div class="muted">تتم المعالجة محلياً داخل متصفحك ولا يتم إرسال كلمة المرور إلى الخادم.</div>`;
+  }
+
+  if (name === "base64") {
+    content.innerHTML = `
+      <div class="field">
+        <label>النص</label>
+        <textarea id="baseInput" placeholder="اكتب النص هنا..."></textarea>
+      </div>
+      <button class="action" onclick="convertBase64('encode')">ترميز</button>
+      <button class="action" onclick="convertBase64('decode')">فك الترميز</button>`;
+  }
+
+  if (name === "html") {
+    content.innerHTML = `
+      <div class="field">
+        <label>محتوى HTML</label>
+        <textarea id="htmlInput" style="min-height:220px" placeholder="<!DOCTYPE html>
+<html>
+<head><title>My Page</title></head>
+<body><h1>Hello NOX</h1></body>
+</html>"></textarea>
+      </div>
+      <button class="action" onclick="previewHTML()">معاينة</button>
+      <button class="action" onclick="downloadHTML()">تنزيل HTML</button>
+      <div id="preview"></div>`;
+  }
+
+  if (name === "history") {
+    content.innerHTML = `
+      <div id="historyList"></div>
+      <button class="action" onclick="clearHistory()">مسح السجل</button>`;
+    renderHistory();
+  }
+
+  $("workspace").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
-async function lookupIP() {
-    const result = document.getElementById("ipResult");
-    result.classList.add("show");
-    result.textContent = "جاري الفحص...";
+async function apiRequest(path, data = {}) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  });
 
-    try {
-        const ip = document.getElementById("ipInput").value.trim();
-        const data = await api("/api/ip" + (ip ? "?ip=" + encodeURIComponent(ip) : ""));
+  const result = await response.json();
 
-        result.innerHTML = [
-            row("IP", data.ip),
-            row("الإصدار", data.version),
-            row("المدينة", data.city),
-            row("المنطقة", data.region),
-            row("الدولة", data.country_name),
-            row("رمز الدولة", data.country_code),
-            row("الشركة / المزود", data.org),
-            row("الرمز البريدي", data.postal),
-            row("المنطقة الزمنية", data.timezone),
-            row("خط العرض", data.latitude),
-            row("خط الطول", data.longitude)
-        ].join("");
-    } catch(e) {
-        result.textContent = e.message;
-    }
+  if (!response.ok || result.error) {
+    throw new Error(result.error || "حدث خطأ أثناء الطلب");
+  }
+
+  return result;
 }
 
-async function lookupDNS() {
-    const domain = document.getElementById("dnsInput").value.trim();
-    const result = document.getElementById("dnsResult");
+async function runAPI(path, data, label) {
+  showOutput("جاري تنفيذ الطلب...");
+  setStatus("");
 
-    if (!domain) return alert("أدخل اسم النطاق");
-
-    result.classList.add("show");
-    result.textContent = "جاري استخراج السجلات...";
-
-    try {
-        const data = await api("/api/dns?domain=" + encodeURIComponent(domain));
-
-        let html = row("النطاق", data.domain);
-
-        for (const [type, records] of Object.entries(data.records)) {
-            html += row(type, records.length ? records.join(" | ") : "لا توجد سجلات");
-        }
-
-        result.innerHTML = html;
-    } catch(e) {
-        result.textContent = e.message;
-    }
+  try {
+    const result = await apiRequest(path, data);
+    showOutput(result);
+    setStatus("تمت العملية بنجاح.");
+    saveHistory(label);
+  } catch (error) {
+    showOutput("ERROR: " + error.message);
+    setStatus("تعذر إكمال العملية.");
+  }
 }
 
-async function lookupDomain() {
-    const domain = document.getElementById("domainInput").value.trim();
-    const result = document.getElementById("domainResult");
+function lookupIP() {
+  runAPI("/api/ip", {ip: $("ipInput").value.trim()}, "IP LOOKUP");
+}
 
-    if (!domain) return alert("أدخل اسم النطاق");
+function lookupDNS() {
+  const domain = $("dnsInput").value.trim();
+  if (!domain) return setStatus("أدخل اسم النطاق أولاً.");
+  runAPI("/api/dns", {domain}, "DNS LOOKUP");
+}
 
-    result.classList.add("show");
-    result.textContent = "جاري تحليل النطاق...";
-
-    try {
-        const data = await api("/api/domain?domain=" + encodeURIComponent(domain));
-
-        if (data.error) throw new Error(data.error);
-
-        result.innerHTML = [
-            row("النطاق", data.domain),
-            row("شركة التسجيل", data.registrar),
-            row("تاريخ الإنشاء", data.creation_date),
-            row("تاريخ الانتهاء", data.expiration_date),
-            row("آخر تحديث", data.updated_date),
-            row("خوادم الأسماء", Array.isArray(data.name_servers) ? data.name_servers.join(", ") : data.name_servers),
-            row("الحالة", Array.isArray(data.status) ? data.status.join(", ") : data.status),
-            row("البريد", Array.isArray(data.emails) ? data.emails.join(", ") : data.emails)
-        ].join("");
-    } catch(e) {
-        result.textContent = e.message;
-    }
+function lookupDomain() {
+  const domain = $("domainInput").value.trim();
+  if (!domain) return setStatus("أدخل اسم النطاق أولاً.");
+  runAPI("/api/domain", {domain}, "DOMAIN INFO");
 }
 
 function checkPassword() {
-    const password = document.getElementById("passwordInput").value;
-    const result = document.getElementById("passwordResult");
+  const value = $("passwordInput").value;
+  if (!value) return setStatus("أدخل كلمة المرور.");
 
-    if (!password) return alert("أدخل كلمة المرور");
+  let score = 0;
+  if (value.length >= 8) score++;
+  if (value.length >= 12) score++;
+  if (/[a-z]/.test(value)) score++;
+  if (/[A-Z]/.test(value)) score++;
+  if (/[0-9]/.test(value)) score++;
+  if (/[^a-zA-Z0-9]/.test(value)) score++;
 
-    let score = 0;
-    const reasons = [];
+  const levels = [
+    "ضعيفة جداً",
+    "ضعيفة",
+    "متوسطة",
+    "جيدة",
+    "قوية",
+    "قوية جداً",
+    "ممتازة"
+  ];
 
-    if (password.length >= 12) score++;
-    else reasons.push("استخدم 12 حرفاً على الأقل.");
-
-    if (/[a-z]/.test(password)) score++;
-    else reasons.push("أضف أحرفاً صغيرة.");
-
-    if (/[A-Z]/.test(password)) score++;
-    else reasons.push("أضف أحرفاً كبيرة.");
-
-    if (/[0-9]/.test(password)) score++;
-    else reasons.push("أضف أرقاماً.");
-
-    if (/[^A-Za-z0-9]/.test(password)) score++;
-    else reasons.push("أضف رموزاً.");
-
-    const common = [
-        "password", "123456", "12345678",
-        "qwerty", "admin", "password123"
-    ];
-
-    if (common.includes(password.toLowerCase())) {
-        score = 0;
-        reasons.push("كلمة المرور شائعة جداً.");
+  showOutput({
+    length: value.length,
+    score: score + "/6",
+    strength: levels[score],
+    checks: {
+      "8 أحرف على الأقل": value.length >= 8,
+      "12 حرفاً على الأقل": value.length >= 12,
+      "حروف صغيرة": /[a-z]/.test(value),
+      "حروف كبيرة": /[A-Z]/.test(value),
+      "أرقام": /[0-9]/.test(value),
+      "رموز": /[^a-zA-Z0-9]/.test(value)
     }
+  });
 
-    const levels = [
-        ["ضعيفة جداً", "#d66f78"],
-        ["ضعيفة", "#db986c"],
-        ["متوسطة", "#d6bd73"],
-        ["جيدة", "#8ebd9a"],
-        ["قوية", "#65c99a"],
-        ["قوية جداً", "#65c99a"]
-    ];
-
-    const level = levels[score];
-
-    document.getElementById("passwordLevel").textContent = level[0];
-    document.getElementById("passwordLevel").style.color = level[1];
-
-    document.getElementById("strengthFill").style.width = (score / 5 * 100) + "%";
-    document.getElementById("strengthFill").style.background = level[1];
-
-    document.getElementById("passwordDetails").textContent =
-        reasons.length ? reasons.join(" ") : "اجتازت جميع الاختبارات الأساسية.";
-
-    result.classList.add("show");
+  setStatus("تم التحليل محلياً.");
+  saveHistory("PASSWORD CHECK");
 }
 
-function encodeBase64() {
-    try {
-        const value = document.getElementById("baseInput").value;
-        const bytes = new TextEncoder().encode(value);
+function convertBase64(mode) {
+  const value = $("baseInput").value;
 
-        let binary = "";
-        bytes.forEach(b => binary += String.fromCharCode(b));
+  try {
+    let result;
 
-        const output = btoa(binary);
-        document.getElementById("baseOutput").textContent = output;
-        document.getElementById("baseResult").classList.add("show");
-    } catch(e) {
-        alert("تعذر ترميز النص");
+    if (mode === "encode") {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      result = btoa(binary);
+    } else {
+      const binary = atob(value.trim());
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      result = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
     }
-}
 
-function decodeBase64() {
-    try {
-        const value = document.getElementById("baseInput").value.trim();
-        const binary = atob(value);
-        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-        const output = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+    showOutput(result);
+    setStatus("اكتملت العملية.");
+    saveHistory("BASE64 " + mode.toUpperCase());
 
-        document.getElementById("baseOutput").textContent = output;
-        document.getElementById("baseResult").classList.add("show");
-    } catch(e) {
-        alert("النص غير صالح أو ليس Base64 صحيحاً");
-    }
-}
-
-function clearBase64() {
-    document.getElementById("baseInput").value = "";
-    document.getElementById("baseOutput").textContent = "";
-    document.getElementById("baseResult").classList.remove("show");
-}
-
-async function copyBase64() {
-    const value = document.getElementById("baseOutput").textContent;
-
-    try {
-        await navigator.clipboard.writeText(value);
-        alert("تم النسخ");
-    } catch(e) {
-        alert("تعذر النسخ");
-    }
-}
-
-async function createFlask() {
-    const status = document.getElementById("flaskStatus");
-    const name = document.getElementById("flaskName").value.trim();
-    const title = document.getElementById("flaskTitle").value.trim();
-
-    if (!name || !title) return alert("أكمل البيانات");
-
-    status.textContent = "جاري إنشاء المشروع...";
-
-    try {
-        const response = await fetch("/api/flask-project", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({name, title})
-        });
-
-        if (!response.ok) {
-            const data = await response.json();
-            throw new Error(data.error || "فشل إنشاء المشروع");
-        }
-
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-
-        a.href = url;
-        a.download = name + ".zip";
-        a.click();
-
-        URL.revokeObjectURL(url);
-        status.textContent = "تم إنشاء المشروع وتجهيزه للتنزيل.";
-    } catch(e) {
-        status.textContent = e.message;
-    }
+  } catch (error) {
+    showOutput("ERROR: نص غير صالح أو ترميز غير صحيح.");
+  }
 }
 
 function previewHTML() {
-    const code = document.getElementById("htmlCode").value;
-    const frame = document.getElementById("htmlPreview");
+  const html = $("htmlInput").value;
+  const preview = $("preview");
 
-    frame.srcdoc = code;
+  preview.innerHTML = "";
+
+  const frame = document.createElement("iframe");
+  frame.setAttribute("sandbox", "");
+  frame.srcdoc = html;
+  preview.appendChild(frame);
+
+  setStatus("المعاينة تعمل داخل إطار معزول.");
+  saveHistory("HTML PREVIEW");
 }
 
 function downloadHTML() {
-    const code = document.getElementById("htmlCode").value;
-    const blob = new Blob([code], {type:"text/html;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
+  const html = $("htmlInput").value;
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "nox-site.html";
-    a.click();
+  if (!html.trim()) return setStatus("اكتب كود HTML أولاً.");
 
-    URL.revokeObjectURL(url);
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "nox-page.html";
+  link.click();
+
+  URL.revokeObjectURL(url);
+  setStatus("تم تجهيز ملف HTML للتنزيل.");
+  saveHistory("HTML DOWNLOAD");
 }
 
-previewHTML();
-</script>
+function renderHistory() {
+  const list = $("historyList");
+  list.innerHTML = "";
 
+  if (!historyItems.length) {
+    list.textContent = "لا توجد عمليات سابقة.";
+    return;
+  }
+
+  historyItems.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "history-line";
+    row.textContent = "> " + item.name + " — " + item.time;
+    list.appendChild(row);
+  });
+}
+
+function clearHistory() {
+  historyItems = [];
+  localStorage.removeItem("nox_history");
+  renderHistory();
+  setStatus("تم مسح السجل.");
+}
+
+function toggleSettings() {
+  const settings = $("settings");
+  settings.style.display =
+    settings.style.display === "block" ? "none" : "block";
+
+  $("settings").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function applySettings(settings) {
+  document.documentElement.style.setProperty("--bg", settings.bg);
+  document.documentElement.style.setProperty("--text", settings.text);
+  document.documentElement.style.setProperty("--accent", settings.accent);
+  document.documentElement.style.setProperty("--font", settings.font);
+
+  $("bgColor").value = settings.bg;
+  $("textColor").value = settings.text;
+  $("accentColor").value = settings.accent;
+  $("fontSize").value = settings.font;
+}
+
+function saveSettings() {
+  const settings = {
+    bg: $("bgColor").value,
+    text: $("textColor").value,
+    accent: $("accentColor").value,
+    font: $("fontSize").value
+  };
+
+  localStorage.setItem("nox_settings", JSON.stringify(settings));
+  applySettings(settings);
+  alert("تم حفظ الإعدادات.");
+}
+
+function resetSettings() {
+  const defaults = {
+    bg: "#101010",
+    text: "#65c99a",
+    accent: "#65c99a",
+    font: "15px"
+  };
+
+  localStorage.removeItem("nox_settings");
+  applySettings(defaults);
+}
+
+const savedSettings = localStorage.getItem("nox_settings");
+
+if (savedSettings) {
+  try {
+    applySettings(JSON.parse(savedSettings));
+  } catch {
+    resetSettings();
+  }
+}
+
+</script>
 </body>
 </html>
