@@ -3,311 +3,326 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
 <title>NOX HACK</title>
 
 <style>
 :root {
-  --bg: #101010;
-  --panel: #171717;
-  --text: #65c99a;
-  --accent: #65c99a;
-  --muted: #888;
-  --line: #292929;
-  --font: 15px;
+  --bg:#101010;
+  --panel:#171717;
+  --text:#65c99a;
+  --accent:#65c99a;
+  --muted:#888;
+  --line:#292929;
+  --font:15px;
 }
 
-* {
-  box-sizing: border-box;
+* { box-sizing:border-box; }
+
+html {
+  touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Consolas, "Courier New", monospace;
-  font-size: var(--font);
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Consolas,"Courier New",monospace;
+  font-size:var(--font);
 }
 
-button, input, textarea, select {
-  font: inherit;
+button,input,textarea,select {
+  font:inherit;
+  font-size:16px;
+  touch-action:manipulation;
 }
 
-button {
-  cursor: pointer;
-}
+button { cursor:pointer; }
 
 .topbar {
-  height: 48px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  height:48px;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  position:sticky;
+  top:0;
+  z-index:5;
 }
 
-.brand {
-  font-weight: bold;
-  letter-spacing: 1px;
-}
+.brand { font-weight:bold; letter-spacing:1px; }
 
 .window-dots {
-  direction: ltr;
-  display: flex;
-  gap: 6px;
+  direction:ltr;
+  display:flex;
+  gap:6px;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--muted);
+  width:9px;
+  height:9px;
+  border-radius:50%;
 }
 
-.dot:nth-child(1) { background: #e06c75; }
-.dot:nth-child(2) { background: #e5c07b; }
-.dot:nth-child(3) { background: #98c379; }
+.dot:nth-child(1){background:#e06c75}
+.dot:nth-child(2){background:#e5c07b}
+.dot:nth-child(3){background:#98c379}
 
 main {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
+  max-width:850px;
+  margin:auto;
+  padding:18px;
 }
 
 .header {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 15px;
-  margin-bottom: 18px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
+  margin-bottom:18px;
 }
 
 .header h1 {
-  font-size: 23px;
-  margin: 0 0 8px;
+  font-size:23px;
+  margin:0 0 8px;
 }
 
-.green {
-  color: var(--accent);
-}
+.green { color:var(--accent); }
 
 .muted {
-  color: var(--muted);
-  font-size: 12px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .prompt {
-  color: var(--accent);
-  margin: 12px 0;
-  font-size: 13px;
+  color:var(--accent);
+  margin:12px 0;
+  font-size:13px;
 }
 
 .section-title {
-  color: var(--muted);
-  font-size: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.tool-list {
-  margin-bottom: 22px;
-}
+.tool-list { margin-bottom:22px; }
 
 .tool {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 8px;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-  text-align: right;
-  transition: background .15s;
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:12px;
+  padding:14px 8px;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--line);
+  color:var(--text);
+  text-align:right;
 }
 
-.tool:hover, .tool.active {
-  background: var(--panel);
-}
+.tool:hover,.tool.active { background:var(--panel); }
 
 .tool-icon {
-  width: 28px;
-  text-align: center;
-  color: var(--accent);
+  width:28px;
+  text-align:center;
+  color:var(--accent);
 }
 
-.tool-info {
-  flex: 1;
-}
+.tool-info { flex:1; }
 
 .tool-name {
-  display: block;
-  font-weight: bold;
+  display:block;
+  font-weight:bold;
 }
 
 .tool-desc {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
 }
 
-.arrow {
-  color: var(--muted);
-}
+.arrow { color:var(--muted); }
 
 #workspace {
-  display: none;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  margin-top: 15px;
+  display:none;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  margin-top:15px;
 }
 
 .workspace-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:16px;
 }
 
 .workspace-head h2 {
-  font-size: 16px;
-  margin: 0;
+  font-size:16px;
+  margin:0;
 }
 
 .close-btn {
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line);
-  padding: 7px 12px;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--line);
+  padding:7px 12px;
 }
 
-.field {
-  margin: 14px 0;
-}
+.field { margin:14px 0; }
 
 label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
 }
 
-input, textarea, select {
-  width: 100%;
-  background: #090909;
-  color: var(--text);
-  border: 1px solid var(--line);
-  padding: 12px;
-  outline: none;
-  border-radius: 0;
+input,textarea,select {
+  width:100%;
+  background:#090909;
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:12px;
+  outline:none;
+  border-radius:0;
 }
 
-input:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
+input:focus,textarea:focus,select:focus {
+  border-color:var(--accent);
 }
 
 textarea {
-  min-height: 110px;
-  resize: vertical;
-  direction: ltr;
-  text-align: left;
+  min-height:110px;
+  resize:vertical;
+  direction:ltr;
+  text-align:left;
 }
 
 .action {
-  background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  padding: 10px 15px;
-  margin: 5px 4px 5px 0;
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  padding:10px 15px;
+  margin:5px 4px 5px 0;
 }
 
 .action:hover {
-  background: var(--accent);
-  color: #101010;
+  background:var(--accent);
+  color:#101010;
 }
 
 .output {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: #090909;
-  border-right: 2px solid var(--accent);
-  padding: 13px;
-  margin-top: 15px;
-  min-height: 45px;
-  color: var(--text);
-  direction: ltr;
-  text-align: left;
-  font-size: 13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#090909;
+  border-right:2px solid var(--accent);
+  padding:13px;
+  margin-top:15px;
+  min-height:45px;
+  color:var(--text);
+  direction:ltr;
+  text-align:left;
+  font-size:13px;
 }
 
-.output:empty {
-  display: none;
-}
+.output:empty { display:none; }
 
 .status {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 12px;
+  margin-top:10px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .settings {
-  display: none;
-  border-top: 1px solid var(--line);
-  margin-top: 20px;
-  padding-top: 15px;
+  display:none;
+  border-top:1px solid var(--line);
+  margin-top:20px;
+  padding-top:15px;
 }
 
 .settings-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 14px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:14px 0;
 }
 
 .settings-row label {
-  flex: 1;
-  margin: 0;
+  flex:1;
+  margin:0;
 }
 
 .settings-row input[type=color] {
-  width: 55px;
-  height: 35px;
-  padding: 2px;
+  width:55px;
+  height:35px;
+  padding:2px;
 }
 
 .history-line {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
-  overflow-wrap: anywhere;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  overflow-wrap:anywhere;
 }
 
 iframe {
-  width: 100%;
-  height: 300px;
-  background: white;
-  border: 1px solid var(--line);
-  margin-top: 12px;
+  width:100%;
+  height:300px;
+  background:white;
+  border:1px solid var(--line);
+  margin-top:12px;
+}
+
+.notice {
+  color:var(--muted);
+  border-right:2px solid var(--accent);
+  padding:10px;
+  margin:12px 0;
+  background:#151515;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.result-row {
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+
+.result-label { color:var(--muted); }
+
+.result-value {
+  color:var(--text);
+  direction:ltr;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+a.profile-link {
+  color:var(--accent);
+  overflow-wrap:anywhere;
 }
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-  margin-top: 35px;
-  color: var(--muted);
-  font-size: 11px;
+  border-top:1px solid var(--line);
+  padding:18px 0;
+  margin-top:35px;
+  color:var(--muted);
+  font-size:11px;
 }
 
-@media(max-width: 500px) {
-  main { padding: 13px; }
-  .header h1 { font-size: 20px; }
-  .tool { padding: 15px 5px; }
+@media(max-width:500px) {
+  main { padding:13px; }
+  .header h1 { font-size:20px; }
+  .tool { padding:15px 5px; }
 }
 </style>
 </head>
@@ -326,8 +341,8 @@ footer {
 <main>
 
   <div class="header">
-    <h1>NOX HACK <span class="green">v2.0</span></h1>
-    <div class="muted">منصة أدوات الشبكات والأمن الرقمي</div>
+    <h1>NOX HACK <span class="green">v3.0</span></h1>
+    <div class="muted">منصة أدوات الشبكات والمعلومات العامة</div>
     <div class="prompt">root@nox:~# اختر إحدى الأدوات</div>
   </div>
 
@@ -376,6 +391,30 @@ footer {
       <span class="tool-info">
         <span class="tool-name">BASE64</span>
         <span class="tool-desc">ترميز وفك ترميز النصوص</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+  </div>
+
+  <div class="section-title">[ SOCIAL OSINT ]</div>
+
+  <div class="tool-list">
+
+    <button class="tool" onclick="openTool('tiktok',this)">
+      <span class="tool-icon">♪</span>
+      <span class="tool-info">
+        <span class="tool-name">TIKTOK OSINT</span>
+        <span class="tool-desc">تحقق من صيغة الحساب والرابط العام</span>
+      </span>
+      <span class="arrow">‹</span>
+    </button>
+
+    <button class="tool" onclick="openTool('instagram',this)">
+      <span class="tool-icon">◎</span>
+      <span class="tool-info">
+        <span class="tool-name">INSTAGRAM OSINT</span>
+        <span class="tool-desc">تحقق من صيغة الحساب والرابط العام</span>
       </span>
       <span class="arrow">‹</span>
     </button>
@@ -469,30 +508,49 @@ footer {
 const $ = id => document.getElementById(id);
 
 const toolNames = {
-  ip: "IP LOOKUP",
-  dns: "DNS LOOKUP",
-  domain: "DOMAIN INFO",
-  password: "PASSWORD CHECK",
-  base64: "BASE64",
-  html: "HTML BUILDER",
-  history: "HISTORY"
+  ip:"IP LOOKUP",
+  dns:"DNS LOOKUP",
+  domain:"DOMAIN INFO",
+  password:"PASSWORD CHECK",
+  base64:"BASE64",
+  html:"HTML BUILDER",
+  history:"HISTORY",
+  tiktok:"TIKTOK OSINT",
+  instagram:"INSTAGRAM OSINT"
 };
 
-let historyItems = JSON.parse(localStorage.getItem("nox_history") || "[]");
+let historyItems = [];
+
+try {
+  const savedHistory = JSON.parse(
+    localStorage.getItem("nox_history") || "[]"
+  );
+  historyItems = Array.isArray(savedHistory) ? savedHistory : [];
+} catch {
+  historyItems = [];
+}
 
 function saveHistory(name) {
   historyItems.unshift({
     name,
-    time: new Date().toLocaleString("ar-SA")
+    time:new Date().toLocaleString("ar-SA")
   });
 
-  historyItems = historyItems.slice(0, 100);
-  localStorage.setItem("nox_history", JSON.stringify(historyItems));
+  historyItems = historyItems.slice(0,100);
+
+  try {
+    localStorage.setItem(
+      "nox_history",
+      JSON.stringify(historyItems)
+    );
+  } catch {}
 }
 
 function showOutput(value) {
   $("output").textContent =
-    typeof value === "string" ? value : JSON.stringify(value, null, 2);
+    typeof value === "string"
+      ? value
+      : JSON.stringify(value,null,2);
 }
 
 function setStatus(value) {
@@ -504,28 +562,32 @@ function closeTool() {
   $("toolContent").innerHTML = "";
   $("output").textContent = "";
   $("status").textContent = "";
-  document.querySelectorAll(".tool").forEach(x => x.classList.remove("active"));
+
+  document.querySelectorAll(".tool").forEach(button => {
+    button.classList.remove("active");
+  });
 }
 
-function openTool(name, button) {
+function openTool(name,button) {
   closeTool();
 
   $("workspace").style.display = "block";
   $("workspaceTitle").textContent = toolNames[name] || name;
-  if (button) button.classList.add("active");
+
+  if(button) button.classList.add("active");
 
   const content = $("toolContent");
 
-  if (name === "ip") {
+  if(name === "ip") {
     content.innerHTML = `
       <div class="field">
         <label>عنوان IP (اتركه فارغاً لمعرفة عنوانك العام)</label>
-        <input id="ipInput" placeholder="مثال: 8.8.8.8" dir="ltr">
+        <input id="ipInput" placeholder="8.8.8.8" dir="ltr">
       </div>
       <button class="action" onclick="lookupIP()">بدء الفحص</button>`;
   }
 
-  if (name === "dns") {
+  if(name === "dns") {
     content.innerHTML = `
       <div class="field">
         <label>اسم النطاق</label>
@@ -534,7 +596,7 @@ function openTool(name, button) {
       <button class="action" onclick="lookupDNS()">استعلام DNS</button>`;
   }
 
-  if (name === "domain") {
+  if(name === "domain") {
     content.innerHTML = `
       <div class="field">
         <label>اسم النطاق</label>
@@ -543,17 +605,19 @@ function openTool(name, button) {
       <button class="action" onclick="lookupDomain()">تحليل النطاق</button>`;
   }
 
-  if (name === "password") {
+  if(name === "password") {
     content.innerHTML = `
       <div class="field">
         <label>كلمة المرور</label>
         <input id="passwordInput" type="password" placeholder="اكتب كلمة المرور">
       </div>
       <button class="action" onclick="checkPassword()">تحليل القوة</button>
-      <div class="muted">تتم المعالجة محلياً داخل متصفحك ولا يتم إرسال كلمة المرور إلى الخادم.</div>`;
+      <div class="notice">
+        تتم المعالجة محلياً داخل متصفحك. لا ترسل كلمة المرور إلى الخادم.
+      </div>`;
   }
 
-  if (name === "base64") {
+  if(name === "base64") {
     content.innerHTML = `
       <div class="field">
         <label>النص</label>
@@ -563,7 +627,7 @@ function openTool(name, button) {
       <button class="action" onclick="convertBase64('decode')">فك الترميز</button>`;
   }
 
-  if (name === "html") {
+  if(name === "html") {
     content.innerHTML = `
       <div class="field">
         <label>محتوى HTML</label>
@@ -578,74 +642,114 @@ function openTool(name, button) {
       <div id="preview"></div>`;
   }
 
-  if (name === "history") {
+  if(name === "tiktok") {
+    content.innerHTML = socialToolMarkup("tiktok");
+  }
+
+  if(name === "instagram") {
+    content.innerHTML = socialToolMarkup("instagram");
+  }
+
+  if(name === "history") {
     content.innerHTML = `
       <div id="historyList"></div>
       <button class="action" onclick="clearHistory()">مسح السجل</button>`;
     renderHistory();
   }
 
-  $("workspace").scrollIntoView({behavior:"smooth", block:"start"});
+  $("workspace").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
-async function apiRequest(path, data = {}) {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(data)
-  });
+/* API */
 
-  const result = await response.json();
+async function apiRequest(path,data={}) {
+  let response;
 
-  if (!response.ok || result.error) {
-    throw new Error(result.error || "حدث خطأ أثناء الطلب");
+  try {
+    response = await fetch(path,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+  } catch {
+    throw new Error("تعذر الاتصال بالخادم. تحقق من الإنترنت.");
+  }
+
+  const raw = await response.text();
+  let result;
+
+  try {
+    result = JSON.parse(raw);
+  } catch {
+    throw new Error("استجابة غير صالحة من الخادم.");
+  }
+
+  if(!response.ok || result.error) {
+    throw new Error(
+      result.error || `خطأ في الخادم: ${response.status}`
+    );
   }
 
   return result;
 }
 
-async function runAPI(path, data, label) {
+async function runAPI(path,data,label) {
   showOutput("جاري تنفيذ الطلب...");
   setStatus("");
 
   try {
-    const result = await apiRequest(path, data);
+    const result = await apiRequest(path,data);
     showOutput(result);
     setStatus("تمت العملية بنجاح.");
     saveHistory(label);
-  } catch (error) {
+  } catch(error) {
     showOutput("ERROR: " + error.message);
     setStatus("تعذر إكمال العملية.");
   }
 }
 
 function lookupIP() {
-  runAPI("/api/ip", {ip: $("ipInput").value.trim()}, "IP LOOKUP");
+  runAPI(
+    "/api/ip",
+    {ip:$("ipInput").value.trim()},
+    "IP LOOKUP"
+  );
 }
 
 function lookupDNS() {
   const domain = $("dnsInput").value.trim();
-  if (!domain) return setStatus("أدخل اسم النطاق أولاً.");
-  runAPI("/api/dns", {domain}, "DNS LOOKUP");
+
+  if(!domain) return setStatus("أدخل اسم النطاق أولاً.");
+
+  runAPI("/api/dns",{domain},"DNS LOOKUP");
 }
 
 function lookupDomain() {
   const domain = $("domainInput").value.trim();
-  if (!domain) return setStatus("أدخل اسم النطاق أولاً.");
-  runAPI("/api/domain", {domain}, "DOMAIN INFO");
+
+  if(!domain) return setStatus("أدخل اسم النطاق أولاً.");
+
+  runAPI("/api/domain",{domain},"DOMAIN INFO");
 }
+
+/* Password */
 
 function checkPassword() {
   const value = $("passwordInput").value;
-  if (!value) return setStatus("أدخل كلمة المرور.");
+
+  if(!value) return setStatus("أدخل كلمة المرور.");
 
   let score = 0;
-  if (value.length >= 8) score++;
-  if (value.length >= 12) score++;
-  if (/[a-z]/.test(value)) score++;
-  if (/[A-Z]/.test(value)) score++;
-  if (/[0-9]/.test(value)) score++;
-  if (/[^a-zA-Z0-9]/.test(value)) score++;
+
+  if(value.length >= 8) score++;
+  if(value.length >= 12) score++;
+  if(/[a-z]/.test(value)) score++;
+  if(/[A-Z]/.test(value)) score++;
+  if(/[0-9]/.test(value)) score++;
+  if(/[^a-zA-Z0-9]/.test(value)) score++;
 
   const levels = [
     "ضعيفة جداً",
@@ -658,16 +762,16 @@ function checkPassword() {
   ];
 
   showOutput({
-    length: value.length,
-    score: score + "/6",
-    strength: levels[score],
-    checks: {
-      "8 أحرف على الأقل": value.length >= 8,
-      "12 حرفاً على الأقل": value.length >= 12,
-      "حروف صغيرة": /[a-z]/.test(value),
-      "حروف كبيرة": /[A-Z]/.test(value),
-      "أرقام": /[0-9]/.test(value),
-      "رموز": /[^a-zA-Z0-9]/.test(value)
+    length:value.length,
+    score:score + "/6",
+    strength:levels[score],
+    checks:{
+      "8 أحرف على الأقل":value.length >= 8,
+      "12 حرفاً على الأقل":value.length >= 12,
+      "حروف صغيرة":/[a-z]/.test(value),
+      "حروف كبيرة":/[A-Z]/.test(value),
+      "أرقام":/[0-9]/.test(value),
+      "رموز":/[^a-zA-Z0-9]/.test(value)
     }
   });
 
@@ -675,31 +779,46 @@ function checkPassword() {
   saveHistory("PASSWORD CHECK");
 }
 
+/* Base64 */
+
 function convertBase64(mode) {
   const value = $("baseInput").value;
 
   try {
     let result;
 
-    if (mode === "encode") {
+    if(mode === "encode") {
       const bytes = new TextEncoder().encode(value);
       let binary = "";
-      bytes.forEach(b => binary += String.fromCharCode(b));
+
+      bytes.forEach(byte => {
+        binary += String.fromCharCode(byte);
+      });
+
       result = btoa(binary);
     } else {
       const binary = atob(value.trim());
-      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-      result = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+      const bytes = Uint8Array.from(
+        binary,
+        character => character.charCodeAt(0)
+      );
+
+      result = new TextDecoder(
+        "utf-8",
+        {fatal:true}
+      ).decode(bytes);
     }
 
     showOutput(result);
     setStatus("اكتملت العملية.");
     saveHistory("BASE64 " + mode.toUpperCase());
 
-  } catch (error) {
+  } catch {
     showOutput("ERROR: نص غير صالح أو ترميز غير صحيح.");
   }
 }
+
+/* HTML Builder */
 
 function previewHTML() {
   const html = $("htmlInput").value;
@@ -708,8 +827,10 @@ function previewHTML() {
   preview.innerHTML = "";
 
   const frame = document.createElement("iframe");
-  frame.setAttribute("sandbox", "");
+
+  frame.setAttribute("sandbox","");
   frame.srcdoc = html;
+
   preview.appendChild(frame);
 
   setStatus("المعاينة تعمل داخل إطار معزول.");
@@ -719,9 +840,15 @@ function previewHTML() {
 function downloadHTML() {
   const html = $("htmlInput").value;
 
-  if (!html.trim()) return setStatus("اكتب كود HTML أولاً.");
+  if(!html.trim()) {
+    return setStatus("اكتب كود HTML أولاً.");
+  }
 
-  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const blob = new Blob(
+    [html],
+    {type:"text/html;charset=utf-8"}
+  );
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
@@ -729,16 +856,226 @@ function downloadHTML() {
   link.download = "nox-page.html";
   link.click();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+
   setStatus("تم تجهيز ملف HTML للتنزيل.");
   saveHistory("HTML DOWNLOAD");
 }
 
+/* SOCIAL OSINT */
+
+function socialToolMarkup(platform) {
+  const isTikTok = platform === "tiktok";
+
+  const title = isTikTok ? "TikTok" : "Instagram";
+  const example = isTikTok ? "@username" : "@username";
+
+  return `
+    <div class="notice">
+      هذه الأداة تتعامل مع الحسابات العامة فقط.
+      التحقق من صيغة اسم المستخدم لا يعني أن الحساب موجود أو نشط.
+      لا يتم تجاوز تسجيل الدخول أو إعدادات الخصوصية.
+    </div>
+
+    <div class="field">
+      <label>اسم المستخدم أو رابط الحساب</label>
+      <input
+        id="socialInput"
+        type="text"
+        placeholder="${example}"
+        dir="ltr"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+      >
+    </div>
+
+    <button class="action" onclick="inspectSocial('${platform}')">
+      تحليل الرابط
+    </button>
+
+    <div id="socialResult"></div>
+  `;
+}
+
+function parseSocialAccount(platform,raw) {
+  let value = raw.trim();
+
+  if(!value) {
+    throw new Error("أدخل اسم المستخدم أو رابط الحساب.");
+  }
+
+  let username = value;
+
+  if(value.startsWith("http://") || value.startsWith("https://")) {
+    let url;
+
+    try {
+      url = new URL(value);
+    } catch {
+      throw new Error("الرابط غير صالح.");
+    }
+
+    const host = url.hostname.toLowerCase().replace(/^www\./,"");
+
+    const allowedHosts = platform === "tiktok"
+      ? ["tiktok.com","m.tiktok.com"]
+      : ["instagram.com"];
+
+    if(!allowedHosts.includes(host)) {
+      throw new Error("الرابط لا ينتمي إلى المنصة المحددة.");
+    }
+
+    const segments = url.pathname
+      .split("/")
+      .filter(Boolean);
+
+    if(segments.length !== 1) {
+      throw new Error("أدخل رابط الحساب الشخصي وليس رابط منشور.");
+    }
+
+    username = segments[0];
+
+    if(username.startsWith("@")) {
+      username = username.slice(1);
+    }
+  } else {
+    username = value.replace(/^@/,"");
+  }
+
+  const pattern = platform === "tiktok"
+    ? /^[A-Za-z0-9._]{2,24}$/
+    : /^[A-Za-z0-9._]{1,30}$/;
+
+  if(!pattern.test(username)) {
+    throw new Error("صيغة اسم المستخدم غير مقبولة.");
+  }
+
+  if(username.includes("..")) {
+    throw new Error("اسم المستخدم يحتوي على نقاط متتالية.");
+  }
+
+  return username;
+}
+
+function inspectSocial(platform) {
+  const input = $("socialInput");
+  const result = $("socialResult");
+
+  result.innerHTML = "";
+  showOutput("");
+  setStatus("");
+
+  let username;
+
+  try {
+    username = parseSocialAccount(
+      platform,
+      input.value
+    );
+  } catch(error) {
+    setStatus(error.message);
+    return;
+  }
+
+  const isTikTok = platform === "tiktok";
+
+  const profileURL = isTikTok
+    ? "https://www.tiktok.com/@" + encodeURIComponent(username)
+    : "https://www.instagram.com/" + encodeURIComponent(username) + "/";
+
+  const platformName = isTikTok ? "TikTok" : "Instagram";
+
+  const rows = [
+    ["المنصة",platformName],
+    ["اسم المستخدم","@" + username],
+    ["صيغة الاسم","مقبولة"],
+    ["رابط الحساب",profileURL],
+    ["حالة التحقق","لم يتم التحقق من وجود الحساب"],
+    ["البيانات التفصيلية","غير متاحة عبر هذه الأداة دون صلاحية API رسمية"]
+  ];
+
+  rows.forEach(([label,value]) => {
+    const row = document.createElement("div");
+    row.className = "result-row";
+
+    const labelElement = document.createElement("div");
+    labelElement.className = "result-label";
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement("div");
+    valueElement.className = "result-value";
+    valueElement.textContent = value;
+
+    row.append(labelElement,valueElement);
+    result.appendChild(row);
+  });
+
+  const link = document.createElement("a");
+  link.className = "profile-link";
+  link.href = profileURL;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "فتح الحساب على " + platformName;
+
+  const linkRow = document.createElement("div");
+  linkRow.className = "result-row";
+  linkRow.appendChild(link);
+  result.appendChild(linkRow);
+
+  const openButton = document.createElement("button");
+  openButton.className = "action";
+  openButton.textContent = "فتح الحساب";
+
+  openButton.addEventListener("click",() => {
+    window.open(
+      profileURL,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+
+  result.appendChild(openButton);
+
+  const copyButton = document.createElement("button");
+  copyButton.className = "action";
+  copyButton.textContent = "نسخ الرابط";
+
+  copyButton.addEventListener("click",async () => {
+    try {
+      await navigator.clipboard.writeText(profileURL);
+      setStatus("تم نسخ رابط الحساب.");
+    } catch {
+      setStatus("تعذر النسخ من المتصفح.");
+    }
+  });
+
+  result.appendChild(copyButton);
+
+  showOutput({
+    platform:platformName,
+    username:"@" + username,
+    profile_url:profileURL,
+    username_format:"valid",
+    account_existence:"not_verified",
+    profile_data:"not_retrieved"
+  });
+
+  setStatus(
+    "تم تحليل صيغة الحساب وإنشاء الرابط. لم يتم تأكيد وجود الحساب."
+  );
+
+  saveHistory(platformName + " PROFILE LINK CHECK");
+}
+
+/* History */
+
 function renderHistory() {
   const list = $("historyList");
+
   list.innerHTML = "";
 
-  if (!historyItems.length) {
+  if(!historyItems.length) {
     list.textContent = "لا توجد عمليات سابقة.";
     return;
   }
@@ -746,31 +1083,58 @@ function renderHistory() {
   historyItems.forEach(item => {
     const row = document.createElement("div");
     row.className = "history-line";
-    row.textContent = "> " + item.name + " — " + item.time;
+    row.textContent =
+      "> " + item.name + " — " + item.time;
+
     list.appendChild(row);
   });
 }
 
 function clearHistory() {
   historyItems = [];
+
   localStorage.removeItem("nox_history");
+
   renderHistory();
   setStatus("تم مسح السجل.");
 }
 
+/* Settings */
+
 function toggleSettings() {
   const settings = $("settings");
-  settings.style.display =
-    settings.style.display === "block" ? "none" : "block";
 
-  $("settings").scrollIntoView({behavior:"smooth", block:"start"});
+  settings.style.display =
+    settings.style.display === "block"
+      ? "none"
+      : "block";
+
+  settings.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 function applySettings(settings) {
-  document.documentElement.style.setProperty("--bg", settings.bg);
-  document.documentElement.style.setProperty("--text", settings.text);
-  document.documentElement.style.setProperty("--accent", settings.accent);
-  document.documentElement.style.setProperty("--font", settings.font);
+  document.documentElement.style.setProperty(
+    "--bg",
+    settings.bg
+  );
+
+  document.documentElement.style.setProperty(
+    "--text",
+    settings.text
+  );
+
+  document.documentElement.style.setProperty(
+    "--accent",
+    settings.accent
+  );
+
+  document.documentElement.style.setProperty(
+    "--font",
+    settings.font
+  );
 
   $("bgColor").value = settings.bg;
   $("textColor").value = settings.text;
@@ -780,37 +1144,43 @@ function applySettings(settings) {
 
 function saveSettings() {
   const settings = {
-    bg: $("bgColor").value,
-    text: $("textColor").value,
-    accent: $("accentColor").value,
-    font: $("fontSize").value
+    bg:$("bgColor").value,
+    text:$("textColor").value,
+    accent:$("accentColor").value,
+    font:$("fontSize").value
   };
 
-  localStorage.setItem("nox_settings", JSON.stringify(settings));
+  localStorage.setItem(
+    "nox_settings",
+    JSON.stringify(settings)
+  );
+
   applySettings(settings);
   alert("تم حفظ الإعدادات.");
 }
 
 function resetSettings() {
   const defaults = {
-    bg: "#101010",
-    text: "#65c99a",
-    accent: "#65c99a",
-    font: "15px"
+    bg:"#101010",
+    text:"#65c99a",
+    accent:"#65c99a",
+    font:"15px"
   };
 
   localStorage.removeItem("nox_settings");
   applySettings(defaults);
 }
 
-const savedSettings = localStorage.getItem("nox_settings");
+try {
+  const savedSettings = JSON.parse(
+    localStorage.getItem("nox_settings") || "null"
+  );
 
-if (savedSettings) {
-  try {
-    applySettings(JSON.parse(savedSettings));
-  } catch {
-    resetSettings();
+  if(savedSettings) {
+    applySettings(savedSettings);
   }
+} catch {
+  localStorage.removeItem("nox_settings");
 }
 
 </script>
