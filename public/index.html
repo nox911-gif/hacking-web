@@ -3,21 +3,27 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090909">
-<title>NOX HACK</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#09090d">
+<title>NOX HACK | مركز الأدوات</title>
 
 <style>
-:root {
-  --bg:#090909;
-  --panel:#121212;
-  --panel2:#191919;
-  --border:#292929;
-  --text:#eeeeee;
-  --muted:#888;
-  --accent:#8755e8;
+:root{
+  --bg:#09090d;
+  --surface:#111117;
+  --surface2:#181820;
+  --surface3:#20202a;
+  --border:#292936;
+  --text:#f4f2fa;
+  --muted:#92909f;
+  --accent:#9565ff;
+  --accent2:#7043d8;
+  --success:#48c78e;
+  --danger:#ef626c;
+  --radius:13px;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:Consolas,"Courier New",monospace;
@@ -25,91 +31,172 @@ body{
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px
+}
 header{
-  height:65px;padding:0 20px;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--border);
-  background:#0c0c0c;position:sticky;top:0;z-index:5;
+  position:sticky;top:0;z-index:10;
+  height:64px;padding:0 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(12,12,18,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
 }
-.logo{font-size:22px;font-weight:bold;letter-spacing:3px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--accent)}
-.header-status{font-size:11px;color:#8bdb9b}
-main{max-width:850px;margin:auto;padding:22px 16px}
-.welcome{margin:12px 0 25px}
-.welcome h1{font-size:23px;margin:0 0 8px}
-.welcome p{color:var(--muted);font-size:12px}
-.section-title{
-  color:var(--muted);font-size:11px;margin:24px 0 10px;
+.header-right{display:flex;align-items:center;gap:12px}
+.system-status{font-size:10px;color:var(--success)}
+.icon-button{
+  border:1px solid var(--border);background:var(--surface2);
+  color:var(--text);border-radius:9px;padding:9px 11px;
 }
-.tool-list{display:flex;flex-direction:column;gap:8px}
-.tool-item{
-  width:100%;display:flex;align-items:center;gap:13px;
-  padding:15px;background:var(--panel);border:1px solid var(--border);
-  border-radius:9px;color:var(--text);text-align:right;
+main{max-width:1050px;margin:auto;padding:20px 15px 50px}
+.hero{
+  padding:24px 20px;border:1px solid var(--border);
+  border-radius:16px;background:
+  radial-gradient(ellipse at top left,rgba(130,80,240,.19),transparent 60%),
+  linear-gradient(135deg,#15131e,#101016);
+  margin-bottom:18px;
 }
-.tool-item:active{background:#202020}
+.hero-label{font-size:10px;color:#b59aff;letter-spacing:2px}
+.hero h1{font-size:27px;margin:12px 0 8px}
+.hero p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
+.hero-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stat{
+  background:rgba(255,255,255,.045);border:1px solid #343040;
+  border-radius:9px;padding:9px 12px;font-size:11px;
+}
+.section-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:23px 0 12px;font-size:13px;
+}
+.section-heading small{color:var(--muted);font-size:10px}
+.search-wrap{position:relative;margin:15px 0}
+.search-wrap input{
+  width:100%;padding:14px 42px 14px 14px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:11px;color:var(--text);
+}
+.search-icon{position:absolute;right:15px;top:13px;color:var(--muted)}
+.categories{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.category{
+  flex-shrink:0;background:var(--surface);color:var(--muted);
+  border:1px solid var(--border);padding:9px 13px;border-radius:9px;
+  font-size:11px;
+}
+.category.active{background:#29203e;color:#d8c9ff;border-color:#7651bd}
+.tool-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+.tool-card{
+  min-width:0;text-align:right;padding:14px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;color:var(--text);position:relative;
+  transition:.15s;
+}
+.tool-card:active{transform:scale(.98);background:var(--surface2)}
+.tool-card-top{display:flex;align-items:center;justify-content:space-between}
 .tool-icon{
-  width:36px;height:36px;border-radius:8px;
-  background:#211a31;display:grid;place-items:center;font-size:18px;
+  width:39px;height:39px;border-radius:11px;
+  display:grid;place-items:center;font-size:20px;
+  background:#241d35;
 }
-.tool-name{font-size:14px;font-weight:bold}
-.tool-desc{font-size:11px;color:var(--muted);margin-top:5px}
-.arrow{margin-right:auto;color:#777}
-footer{text-align:center;color:#555;font-size:10px;padding:30px 10px}
-
+.favorite{
+  border:0;background:transparent;color:#777;font-size:19px;padding:3px;
+}
+.favorite.on{color:#ffca63}
+.tool-card h3{font-size:12px;margin:13px 0 6px}
+.tool-card p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.tool-card .tag{font-size:9px;color:#b69aff;margin-top:11px;display:block}
+.empty{
+  color:var(--muted);font-size:12px;text-align:center;
+  padding:25px;border:1px dashed var(--border);border-radius:12px;
+}
+footer{text-align:center;color:#62606c;font-size:10px;padding:25px}
 #screen{
-  position:fixed;inset:0;z-index:20;background:var(--bg);
-  overflow-y:auto;display:none;
+  display:none;position:fixed;inset:0;z-index:30;
+  background:var(--bg);overflow-y:auto;
 }
 .screen-header{
-  position:sticky;top:0;background:#0c0c0c;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:15px;padding:15px;
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;gap:13px;
+  padding:13px 16px;background:rgba(12,12,18,.96);
+  border-bottom:1px solid var(--border);backdrop-filter:blur(14px);
 }
 .back{
-  border:1px solid var(--border);background:#181818;color:white;
-  padding:9px 13px;border-radius:7px;
+  color:var(--text);background:var(--surface2);
+  border:1px solid var(--border);padding:9px 13px;border-radius:9px;
 }
-.screen-title{font-weight:bold;font-size:15px}
-.screen-content{max-width:760px;margin:auto;padding:20px 16px 50px}
+.screen-title{font-size:13px;font-weight:bold}
+.screen-content{max-width:780px;margin:auto;padding:18px 15px 55px}
 .panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:10px;padding:16px;margin-bottom:13px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
 }
-h2{font-size:19px;margin:5px 0 18px}
-label{display:block;font-size:12px;color:#aaa;margin:15px 0 7px}
+.panel h2{font-size:17px;margin:2px 0 12px}
+.panel h3{font-size:13px;margin:0 0 10px}
+.description{color:var(--muted);font-size:11px;line-height:1.9}
+label{display:block;font-size:11px;color:#b8b5c4;margin:15px 0 7px}
 input,select,textarea{
-  width:100%;padding:12px;background:#0c0c0c;
-  border:1px solid #333;border-radius:7px;color:white;outline:none;
+  width:100%;padding:12px;background:#0b0b10;
+  color:var(--text);border:1px solid #333340;
+  border-radius:9px;outline:none;min-width:0;
 }
+textarea{min-height:125px;resize:vertical;line-height:1.7}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:110px;resize:vertical}
-.action{
-  background:#7044c5;color:white;border:0;border-radius:7px;
-  padding:12px 15px;margin-top:12px;width:100%;
+.btn{
+  border:0;background:var(--accent2);color:white;
+  border-radius:9px;padding:12px 14px;font-size:12px;
 }
-.action.secondary{background:#252525;border:1px solid #393939}
-.action.danger{background:#57252a}
-.actions{display:flex;gap:8px}
-.actions .action{flex:1}
+.btn.secondary{background:var(--surface3);border:1px solid var(--border)}
+.btn.danger{background:#632c34}
+.btn.success{background:#176a4b}
+.btn.full{width:100%;margin-top:12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1}
+.status{font-size:11px;color:#b69aff;margin-top:12px;line-height:1.8}
+.status.error{color:var(--danger)}
+.status.success{color:var(--success)}
 .result{
-  background:#0b0b0b;border:1px solid var(--border);
-  border-radius:8px;padding:13px;margin-top:12px;
-  white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;
-  line-height:1.8;min-height:35px;
+  background:#09090e;border:1px solid var(--border);
+  border-radius:9px;padding:13px;margin-top:12px;
+  font-size:11px;line-height:1.9;white-space:pre-wrap;
+  overflow-wrap:anywhere;min-height:35px;
 }
-.muted{color:var(--muted);font-size:11px;line-height:1.8}
-.status{font-size:11px;color:#b79af4;margin-top:10px}
-.preview-image{
-  max-width:100%;max-height:350px;display:block;
-  margin:12px auto;border-radius:8px;object-fit:contain;
-  background:#080808;
-}
-.emoji-output{
-  direction:ltr;text-align:left;white-space:pre;
-  font-size:12px;line-height:1.1;overflow:auto;
-  background:#080808;padding:12px;border-radius:8px;
+.preview{
+  display:block;max-width:100%;max-height:350px;
+  object-fit:contain;margin:13px auto;border-radius:9px;
+  background:#08080b;
 }
 .hidden{display:none!important}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:9px;padding:12px;
+}
+.metric small{display:block;color:var(--muted);font-size:10px}
+.metric strong{display:block;margin-top:7px;font-size:14px}
+.progress{height:7px;background:#292936;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:.2s}
+.emoji-result{
+  direction:ltr;text-align:left;white-space:pre;
+  overflow:auto;font-size:13px;line-height:1.15;
+  background:#08080d;padding:13px;border-radius:9px;
+}
+.history-item{
+  padding:11px 0;border-bottom:1px solid var(--border);
+  font-size:11px;line-height:1.8;
+}
+.history-item:last-child{border:0}
+@media(min-width:650px){
+  .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main{padding-top:28px}
+  .hero{padding:32px}
+}
+@media(max-width:360px){
+  .tool-grid{grid-template-columns:1fr}
+  .hero h1{font-size:23px}
+}
 </style>
 </head>
 
@@ -117,249 +204,326 @@ textarea{min-height:110px;resize:vertical}
 
 <header>
   <div class="logo">NOX<span>.</span>HACK</div>
-  <div class="header-status">● النظام جاهز</div>
+  <div class="header-right">
+    <span class="system-status">● النظام جاهز</span>
+    <button class="icon-button" onclick="showHome()">⌂</button>
+  </div>
 </header>
 
 <main id="home">
-  <div class="welcome">
-    <h1>NOX HACK</h1>
-    <p>أدوات تقنية وأمنية — الإصدار 3.0</p>
+  <section class="hero">
+    <div class="hero-label">NOX SECURITY TOOLKIT</div>
+    <h1>مركز أدوات NOX</h1>
+    <p>مجموعة أدوات تقنية في مكان واحد. سريعة، عملية، وتعمل مباشرة من المتصفح حيثما أمكن.</p>
+    <div class="hero-bottom">
+      <div class="stat">الإصدار 4.0</div>
+      <div class="stat" id="tool-count">الأدوات: 10</div>
+      <div class="stat">واجهة عربية</div>
+    </div>
+  </section>
+
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="tool-search" placeholder="ابحث عن أداة..." oninput="renderTools()">
   </div>
 
-  <div class="section-title">الأدوات المتاحة</div>
+  <div class="categories" id="categories">
+    <button class="category active" data-cat="all" onclick="setCategory('all',this)">الكل</button>
+    <button class="category" data-cat="image" onclick="setCategory('image',this)">الصور</button>
+    <button class="category" data-cat="text" onclick="setCategory('text',this)">النصوص</button>
+    <button class="category" data-cat="network" onclick="setCategory('network',this)">الشبكات</button>
+    <button class="category" data-cat="developer" onclick="setCategory('developer',this)">للمطورين</button>
+    <button class="category" data-cat="security" onclick="setCategory('security',this)">الأمان</button>
+    <button class="category" data-cat="favorites" onclick="setCategory('favorites',this)">المفضلة ★</button>
+  </div>
 
-  <div class="tool-list">
-    <button class="tool-item" onclick="openTool('convert')">
-      <span class="tool-icon">🔄</span>
-      <span><div class="tool-name">تحويل صيغ الصور</div><div class="tool-desc">PNG وJPG وWebP</div></span>
-      <span class="arrow">‹</span>
-    </button>
+  <div class="section-heading">
+    <strong id="list-title">جميع الأدوات</strong>
+    <small id="visible-count"></small>
+  </div>
+  <div class="tool-grid" id="tool-grid"></div>
 
-    <button class="tool-item" onclick="openTool('emoji')">
-      <span class="tool-icon">🎨</span>
-      <span><div class="tool-name">تحويل الصورة إلى إيموجي</div><div class="tool-desc">حوّل صورتك إلى لوحة إيموجي وانسخها</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('ip')">
-      <span class="tool-icon">🌐</span>
-      <span><div class="tool-name">فحص عنوان IP</div><div class="tool-desc">عرض معلومات عنوان IP عام</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('dns')">
-      <span class="tool-icon">🔗</span>
-      <span><div class="tool-name">فحص DNS</div><div class="tool-desc">فحص سجلات النطاق</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('domain')">
-      <span class="tool-icon">🔎</span>
-      <span><div class="tool-name">معلومات النطاق</div><div class="tool-desc">عرض معلومات WHOIS</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('password')">
-      <span class="tool-icon">🛡️</span>
-      <span><div class="tool-name">فحص كلمة المرور</div><div class="tool-desc">تقييم قوة كلمة المرور محلياً</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('base64')">
-      <span class="tool-icon">🔐</span>
-      <span><div class="tool-name">Base64</div><div class="tool-desc">تشفير وفك ترميز النصوص</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('html')">
-      <span class="tool-icon">💻</span>
-      <span><div class="tool-name">منشئ HTML</div><div class="tool-desc">كتابة ومعاينة صفحات HTML</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('history')">
-      <span class="tool-icon">📋</span>
-      <span><div class="tool-name">سجل العمليات</div><div class="tool-desc">عرض آخر العمليات</div></span>
-      <span class="arrow">‹</span>
-    </button>
-
-    <button class="tool-item" onclick="openTool('settings')">
-      <span class="tool-icon">⚙️</span>
-      <span><div class="tool-name">الإعدادات</div><div class="tool-desc">إعدادات الموقع</div></span>
-      <span class="arrow">‹</span>
-    </button>
+  <div class="section-heading"><strong>آخر استخدام</strong></div>
+  <div class="panel" id="recent-tools">
+    <div class="description">ستظهر هنا الأدوات التي استخدمتها مؤخراً.</div>
   </div>
 </main>
 
 <div id="screen">
   <div class="screen-header">
-    <button class="back" onclick="closeTool()">← رجوع</button>
-    <div class="screen-title" id="screenTitle">NOX</div>
+    <button class="back" onclick="showHome()">← رجوع</button>
+    <div class="screen-title" id="screen-title">أداة NOX</div>
   </div>
-  <div class="screen-content" id="screenContent"></div>
+  <div class="screen-content" id="screen-content"></div>
 </div>
 
 <footer>NOX © 2026 — All Rights Reserved</footer>
 
 <script>
-const screen=document.getElementById("screen");
-const content=document.getElementById("screenContent");
-const title=document.getElementById("screenTitle");
+"use strict";
 
-let historyItems=[];
-let emojiImage=null;
-let emojiCanvas=null;
-
-const pages={
-  convert:convertPage,
-  emoji:emojiPage,
-  ip:ipPage,
-  dns:dnsPage,
-  domain:domainPage,
-  password:passwordPage,
-  base64:base64Page,
-  html:htmlPage,
-  history:historyPage,
-  settings:settingsPage
+/* إعدادات عامة */
+const $ = id => document.getElementById(id);
+const storage = {
+  get(key,fallback){
+    try{
+      const value=localStorage.getItem("nox4_"+key);
+      return value===null?fallback:JSON.parse(value);
+    }catch(e){return fallback}
+  },
+  set(key,value){
+    try{localStorage.setItem("nox4_"+key,JSON.stringify(value))}
+    catch(e){}
+  }
 };
 
-function openTool(name){
-  if(!pages[name])return;
-  title.textContent=({
-    convert:"تحويل صيغ الصور",
-    emoji:"تحويل الصورة إلى إيموجي",
-    ip:"فحص عنوان IP",
-    dns:"فحص DNS",
-    domain:"معلومات النطاق",
-    password:"فحص كلمة المرور",
-    base64:"Base64",
-    html:"منشئ HTML",
-    history:"سجل العمليات",
-    settings:"الإعدادات"
-  })[name];
+let currentCategory="all";
+let activity=storage.get("activity",[]);
+let favorites=storage.get("favorites",[]);
+let currentImage=null;
+let emojiText="";
 
-  content.innerHTML=pages[name]();
-  screen.style.display="block";
-  document.body.style.overflow="hidden";
+const tools=[
+  {id:"convert",name:"تحويل صيغ الصور",desc:"حوّل الصور بين PNG وJPG وWebP",icon:"🔄",cat:"image",tag:"معالجة محلية"},
+  {id:"emoji",name:"الصورة إلى إيموجي",desc:"حوّل صورك إلى لوحة إيموجي قابلة للنسخ",icon:"🎨",cat:"image",tag:"إبداع"},
+  {id:"compress",name:"ضغط الصور",desc:"تقليل حجم الصور مع التحكم بالجودة",icon:"🗜️",cat:"image",tag:"تحسين"},
+  {id:"json",name:"محرر JSON",desc:"تنسيق JSON والتحقق منه وتصغيره",icon:"{ }",cat:"developer",tag:"للمطورين"},
+  {id:"base64",name:"Base64",desc:"تشفير وفك ترميز النصوص",icon:"🔐",cat:"text",tag:"نصوص"},
+  {id:"text",name:"أدوات النصوص",desc:"عدد الأحرف والكلمات وتنظيف النص",icon:"📝",cat:"text",tag:"نصوص"},
+  {id:"password",name:"فحص كلمة المرور",desc:"تقييم مبدئي لقوة كلمة المرور محلياً",icon:"🛡️",cat:"security",tag:"محلي"},
+  {id:"ip",name:"فحص عنوان IP",desc:"معلومات عنوان IP العام عبر API",icon:"🌐",cat:"network",tag:"شبكات"},
+  {id:"dns",name:"فحص DNS",desc:"الاستعلام عن سجلات النطاق",icon:"🔗",cat:"network",tag:"شبكات"},
+  {id:"domain",name:"معلومات النطاق",desc:"معلومات WHOIS للنطاق",icon:"🔎",cat:"network",tag:"شبكات"},
+  {id:"html",name:"معاينة HTML",desc:"اكتب كود HTML وشاهد المعاينة",icon:"💻",cat:"developer",tag:"للمطورين"},
+  {id:"history",name:"سجل العمليات",desc:"عرض آخر استخدامات الأدوات",icon:"📋",cat:"all",tag:"النظام"},
+  {id:"settings",name:"الإعدادات",desc:"إدارة بيانات الموقع المحلية",icon:"⚙️",cat:"all",tag:"النظام"}
+];
 
-  if(name==="history")renderHistory();
-  history.pushState({tool:name},"","#"+name);
+const titles={
+  convert:"تحويل صيغ الصور",emoji:"تحويل الصورة إلى إيموجي",
+  compress:"ضغط الصور",json:"محرر JSON",base64:"Base64",
+  text:"أدوات النصوص",password:"فحص كلمة المرور",
+  ip:"فحص عنوان IP",dns:"فحص DNS",domain:"معلومات النطاق",
+  html:"معاينة HTML",history:"سجل العمليات",settings:"الإعدادات"
+};
+
+function renderTools(){
+  const query=$("tool-search").value.trim().toLowerCase();
+  const filtered=tools.filter(tool=>{
+    const matchesQuery=(tool.name+" "+tool.desc+" "+tool.id).toLowerCase().includes(query);
+    const matchesCategory=
+      currentCategory==="all"||
+      (currentCategory==="favorites"?favorites.includes(tool.id):tool.cat===currentCategory);
+    return matchesQuery&&matchesCategory;
+  });
+
+  $("tool-grid").innerHTML="";
+  $("visible-count").textContent=filtered.length+" أداة";
+  $("tool-count").textContent="الأدوات: "+tools.length;
+  $("list-title").textContent=currentCategory==="favorites"?"أدواتك المفضلة":"قائمة الأدوات";
+
+  if(!filtered.length){
+    $("tool-grid").innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أدوات مطابقة للبحث.</div>';
+    return;
+  }
+
+  filtered.forEach(tool=>{
+    const card=document.createElement("div");
+    card.className="tool-card";
+    const top=document.createElement("div");
+    top.className="tool-card-top";
+
+    const icon=document.createElement("div");
+    icon.className="tool-icon";
+    icon.textContent=tool.icon;
+
+    const fav=document.createElement("button");
+    fav.className="favorite "+(favorites.includes(tool.id)?"on":"");
+    fav.textContent=favorites.includes(tool.id)?"★":"☆";
+    fav.title="إضافة للمفضلة";
+    fav.onclick=e=>{
+      e.stopPropagation();
+      toggleFavorite(tool.id);
+    };
+
+    top.append(icon,fav);
+
+    const name=document.createElement("h3");
+    name.textContent=tool.name;
+    const desc=document.createElement("p");
+    desc.textContent=tool.desc;
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=tool.tag;
+
+    card.append(top,name,desc,tag);
+    card.onclick=()=>openTool(tool.id);
+    $("tool-grid").appendChild(card);
+  });
 }
 
-function closeTool(){
-  screen.style.display="none";
+function setCategory(category,button){
+  currentCategory=category;
+  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  renderTools();
+}
+
+function toggleFavorite(id){
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  storage.set("favorites",favorites);
+  renderTools();
+}
+
+function logUse(id){
+  activity=activity.filter(x=>x.id!==id);
+  activity.unshift({id,date:new Date().toLocaleString("ar-SA")});
+  activity=activity.slice(0,12);
+  storage.set("activity",activity);
+  renderRecent();
+}
+
+function renderRecent(){
+  const box=$("recent-tools");
+  box.innerHTML="";
+  if(!activity.length){
+    box.textContent="ستظهر هنا الأدوات التي استخدمتها مؤخراً.";
+    box.className="panel description";
+    return;
+  }
+  box.className="panel";
+  activity.slice(0,5).forEach(item=>{
+    const tool=tools.find(t=>t.id===item.id);
+    if(!tool)return;
+    const row=document.createElement("div");
+    row.className="history-item";
+    row.textContent=tool.icon+"  "+tool.name+" — "+item.date;
+    row.style.cursor="pointer";
+    row.onclick=()=>openTool(item.id);
+    box.appendChild(row);
+  });
+}
+
+function openTool(id){
+  const tool=tools.find(x=>x.id===id);
+  if(!tool)return;
+  $("screen-title").textContent=titles[id]||tool.name;
+  $("screen-content").innerHTML=renderPage(id);
+  $("screen").style.display="block";
+  $("home").style.display="none";
+  document.body.style.overflow="hidden";
+  logUse(id);
+  history.pushState({noxTool:id},"","#"+id);
+}
+
+function showHome(){
+  $("screen").style.display="none";
+  $("home").style.display="block";
   document.body.style.overflow="";
   if(location.hash)history.replaceState(null,"",location.pathname);
 }
 
 window.addEventListener("popstate",()=>{
-  screen.style.display="none";
+  $("screen").style.display="none";
+  $("home").style.display="block";
   document.body.style.overflow="";
 });
 
-function logAction(name,value){
-  try{
-    historyItems=JSON.parse(localStorage.getItem("nox_history")||"[]");
-  }catch(e){historyItems=[];}
-
-  historyItems.unshift({
-    name,
-    value:String(value).slice(0,250),
-    date:new Date().toLocaleString("ar-SA")
-  });
-
-  historyItems=historyItems.slice(0,100);
-  try{localStorage.setItem("nox_history",JSON.stringify(historyItems));}catch(e){}
+function status(message,type=""){
+  const el=$("tool-status");
+  if(!el)return;
+  el.textContent=message;
+  el.className="status "+type;
 }
 
-function copyText(value){
-  if(!value)return;
+function copyText(text){
+  if(!text)return status("لا يوجد نص لنسخه.","error");
   if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(value)
-      .then(()=>showStatus("تم النسخ بنجاح"))
-      .catch(()=>fallbackCopy(value));
-  }else{
-    fallbackCopy(value);
-  }
+    navigator.clipboard.writeText(text)
+      .then(()=>status("تم النسخ بنجاح.","success"))
+      .catch(()=>fallbackCopy(text));
+  }else fallbackCopy(text);
 }
 
-function fallbackCopy(value){
+function fallbackCopy(text){
   const area=document.createElement("textarea");
-  area.value=value;
+  area.value=text;
   area.style.position="fixed";
   area.style.opacity="0";
   document.body.appendChild(area);
   area.select();
   try{
-    document.execCommand("copy");
-    showStatus("تم النسخ");
-  }catch(e){
-    showStatus("تعذر النسخ على هذا المتصفح");
-  }
+    const ok=document.execCommand("copy");
+    status(ok?"تم النسخ.":"تعذر النسخ؛ حدد النص يدوياً.",ok?"success":"error");
+  }catch(e){status("تعذر النسخ؛ حدد النص يدوياً.","error")}
   area.remove();
 }
 
-function showStatus(message){
-  const status=document.getElementById("tool-status");
-  if(status)status.textContent=message;
+function renderPage(id){
+  const pages={
+    convert:pageConvert,
+    emoji:pageEmoji,
+    compress:pageCompress,
+    json:pageJSON,
+    base64:pageBase64,
+    text:pageText,
+    password:pagePassword,
+    ip:()=>pageNetwork("ip"),
+    dns:()=>pageNetwork("dns"),
+    domain:()=>pageNetwork("domain"),
+    html:pageHTML,
+    history:pageHistory,
+    settings:pageSettings
+  };
+  return pages[id]?pages[id]():"<div class='panel'>الأداة غير موجودة.</div>";
 }
 
-/* تحويل صيغ الصور */
+/* أدوات الصور */
 
-function convertPage(){
+function pageConvert(){
 return `
 <div class="panel">
 <h2>🔄 تحويل صيغ الصور</h2>
-<p class="muted">اختر صورة وحوّلها إلى صيغة أخرى. تتم المعالجة داخل متصفحك.</p>
-
-<label>اختر الصورة</label>
-<input type="file" id="convert-file" accept="image/*" onchange="loadConvertImage(event)">
-
-<img id="convert-preview" class="preview-image hidden" alt="معاينة الصورة">
-
-<label>الصيغة المطلوبة</label>
-<select id="convert-format">
+<p class="description">اختر صورة وحوّلها إلى صيغة مختلفة. تتم المعالجة على جهازك.</p>
+<label>الصورة</label>
+<input type="file" id="image-file" accept="image/*" onchange="loadImage(event)">
+<img id="image-preview" class="preview hidden" alt="معاينة">
+<label>صيغة الإخراج</label>
+<select id="image-format">
 <option value="image/png">PNG</option>
 <option value="image/jpeg">JPG</option>
 <option value="image/webp">WebP</option>
 </select>
-
-<label>جودة الصورة</label>
-<select id="convert-quality">
-<option value="1">أعلى جودة</option>
-<option value="0.9" selected>جودة عالية</option>
-<option value="0.75">جودة متوسطة</option>
-<option value="0.5">حجم أصغر</option>
+<label>الجودة</label>
+<select id="image-quality">
+<option value="1">100%</option>
+<option value=".9" selected>90%</option>
+<option value=".75">75%</option>
+<option value=".5">50%</option>
 </select>
-
-<button class="action" onclick="convertImage()">تحويل الصورة</button>
+<button class="btn full" onclick="convertImage()">تحويل وتنزيل</button>
 <div id="tool-status" class="status"></div>
-<div id="convert-info" class="result">لم يتم اختيار صورة بعد.</div>
+<div id="image-info" class="result">لم يتم اختيار صورة.</div>
 </div>`;
 }
 
-function loadConvertImage(event){
+function loadImage(event){
   const file=event.target.files[0];
   if(!file)return;
-
-  if(!file.type.startsWith("image/")){
-    showStatus("الملف المحدد ليس صورة.");
-    return;
-  }
+  if(!file.type.startsWith("image/"))return status("الملف ليس صورة.","error");
+  if(file.size>25*1024*1024)return status("حجم الصورة أكبر من 25 ميجابايت.","error");
 
   const url=URL.createObjectURL(file);
-  const preview=document.getElementById("convert-preview");
-  preview.onload=()=>{
-    preview.classList.remove("hidden");
-    document.getElementById("convert-info").textContent=
-      "اسم الملف: "+file.name+"\nالحجم: "+formatBytes(file.size);
+  const img=$("image-preview");
+  img.onload=()=>{
+    img.classList.remove("hidden");
+    $("image-info").textContent=
+      "الاسم: "+file.name+"\nالأبعاد: "+img.naturalWidth+" × "+img.naturalHeight+
+      "\nالحجم: "+formatBytes(file.size);
     URL.revokeObjectURL(url);
   };
-  preview.onerror=()=>{
-    showStatus("تعذر قراءة الصورة.");
-    URL.revokeObjectURL(url);
-  };
-  preview.src=url;
+  img.onerror=()=>{status("تعذر قراءة الصورة.","error");URL.revokeObjectURL(url)};
+  img.src=url;
 }
 
 function formatBytes(bytes){
@@ -369,440 +533,434 @@ function formatBytes(bytes){
 }
 
 async function convertImage(){
-  const file=document.getElementById("convert-file").files[0];
-  if(!file){showStatus("اختر صورة أولاً.");return;}
-
-  const format=document.getElementById("convert-format").value;
-  const quality=Number(document.getElementById("convert-quality").value);
-  showStatus("جارٍ التحويل...");
-
+  const file=$("image-file").files[0];
+  if(!file)return status("اختر صورة أولاً.","error");
+  status("جارٍ التحويل...");
   try{
     const bitmap=await createImageBitmap(file);
     const canvas=document.createElement("canvas");
-    canvas.width=bitmap.width;
-    canvas.height=bitmap.height;
-
+    canvas.width=bitmap.width;canvas.height=bitmap.height;
     const ctx=canvas.getContext("2d");
+    const format=$("image-format").value;
     if(format==="image/jpeg"){
-      ctx.fillStyle="#ffffff";
-      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
     }
-    ctx.drawImage(bitmap,0,0);
-    bitmap.close();
-
-    const blob=await new Promise(resolve=>{
-      canvas.toBlob(resolve,format,quality);
-    });
-
-    if(!blob)throw new Error("تعذر إنشاء الصورة.");
-
-    const extension={
-      "image/png":"png",
-      "image/jpeg":"jpg",
-      "image/webp":"webp"
-    }[format];
-
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="nox-converted."+extension;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-
-    document.getElementById("convert-info").textContent=
-      "تم التحويل بنجاح.\nالصيغة: "+extension.toUpperCase()+
-      "\nالحجم الجديد: "+formatBytes(blob.size);
-
-    showStatus("اكتمل التحويل.");
-    logAction("تحويل صورة",extension.toUpperCase());
-  }catch(error){
-    showStatus("حدث خطأ: "+error.message);
-  }
+    ctx.drawImage(bitmap,0,0);bitmap.close();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,Number($("image-quality").value)));
+    if(!blob)throw Error("فشل إنشاء الصورة.");
+    const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[format];
+    downloadBlob(blob,"nox-image."+ext);
+    $("image-info").textContent="تم التحويل.\nالصيغة: "+ext.toUpperCase()+"\nالحجم الجديد: "+formatBytes(blob.size);
+    status("اكتمل التحويل والتنزيل.","success");
+  }catch(e){status("خطأ: "+e.message,"error")}
 }
 
-/* تحويل الصورة إلى إيموجي */
-
-function emojiPage(){
+function pageCompress(){
 return `
 <div class="panel">
-<h2>🎨 تحويل الصورة إلى إيموجي</h2>
-<p class="muted">ارفع صورة وسيتم تحويل ألوانها إلى شبكة من الإيموجي. كلما زاد العرض زادت التفاصيل.</p>
+<h2>🗜️ ضغط الصور</h2>
+<p class="description">قلل حجم الصورة بتغيير الجودة. استخدم JPG أو WebP للحصول على ملفات أصغر عادةً.</p>
+<label>اختر الصورة</label>
+<input type="file" id="image-file" accept="image/*" onchange="loadImage(event)">
+<img id="image-preview" class="preview hidden" alt="معاينة">
+<label>الصيغة</label>
+<select id="image-format">
+<option value="image/webp">WebP</option>
+<option value="image/jpeg">JPG</option>
+</select>
+<label>الجودة</label>
+<input id="compress-quality" type="range" min=".2" max="1" step=".05" value=".75" oninput="$('quality-value').textContent=Math.round(this.value*100)+'%'">
+<div class="description" id="quality-value">75%</div>
+<button class="btn full" onclick="compressImage()">ضغط وتنزيل</button>
+<div id="tool-status" class="status"></div>
+<div id="image-info" class="result">لم يتم اختيار صورة.</div>
+</div>`;
+}
 
+async function compressImage(){
+  const file=$("image-file").files[0];
+  if(!file)return status("اختر صورة أولاً.","error");
+  status("جارٍ الضغط...");
+  try{
+    const bitmap=await createImageBitmap(file);
+    const canvas=document.createElement("canvas");
+    canvas.width=bitmap.width;canvas.height=bitmap.height;
+    canvas.getContext("2d").drawImage(bitmap,0,0);bitmap.close();
+    const format=$("image-format").value;
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,Number($("compress-quality").value)));
+    if(!blob)throw Error("فشل الضغط.");
+    const ext=format==="image/webp"?"webp":"jpg";
+    downloadBlob(blob,"nox-compressed."+ext);
+    $("image-info").textContent="الحجم الأصلي: "+formatBytes(file.size)+
+      "\nالحجم الجديد: "+formatBytes(blob.size)+
+      "\nالتغيير: "+(blob.size<file.size?"تم تقليل الحجم":"لم ينخفض الحجم؛ جرّب جودة أقل.");
+    status("تم تجهيز الملف.","success");
+  }catch(e){status(e.message,"error")}
+}
+
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+
+/* صورة إلى إيموجي */
+
+function pageEmoji(){
+return `
+<div class="panel">
+<h2>🎨 الصورة إلى إيموجي</h2>
+<p class="description">حوّل الصورة إلى شبكة رموز تعبيرية تقريبية حسب الألوان. الصورة لا تُرفع إلى خادم.</p>
 <label>اختر صورة</label>
-<input type="file" id="emoji-file" accept="image/*" onchange="loadEmojiImage(event)">
-
-<img id="emoji-preview" class="preview-image hidden" alt="الصورة الأصلية">
-
-<label>دقة الإيموجي</label>
+<input type="file" id="emoji-file" accept="image/*" onchange="loadEmoji(event)">
+<img id="emoji-preview" class="preview hidden" alt="الصورة الأصلية">
+<label>الدقة</label>
 <select id="emoji-width">
-<option value="12">منخفضة - سريعة</option>
+<option value="12">منخفضة وسريعة</option>
 <option value="20" selected>متوسطة</option>
 <option value="30">عالية</option>
 <option value="40">عالية جداً</option>
 </select>
-
-<label>نمط الإيموجي</label>
+<label>مجموعة الإيموجي</label>
 <select id="emoji-style">
-<option value="squares">مربعات ملونة</option>
-<option value="faces">وجوه ملونة</option>
-<option value="nature">طبيعة وألوان</option>
+<option value="blocks">ألوان</option>
+<option value="faces">وجوه</option>
+<option value="nature">طبيعة</option>
 </select>
-
-<button class="action" onclick="createEmojiArt()">تحويل إلى إيموجي 🎨</button>
-<button class="action secondary" onclick="copyEmojiArt()">نسخ الإيموجي</button>
-
+<button class="btn full" onclick="makeEmoji()">تحويل الصورة</button>
 <div id="tool-status" class="status"></div>
-<div id="emoji-result" class="result">ستظهر النتيجة هنا.</div>
+<div class="result" id="emoji-result">ستظهر النتيجة هنا.</div>
+<button class="btn secondary full" onclick="copyEmoji()">نسخ الإيموجي</button>
 </div>`;
 }
 
-function loadEmojiImage(event){
+function loadEmoji(event){
   const file=event.target.files[0];
   if(!file)return;
-
-  if(!file.type.startsWith("image/")){
-    showStatus("الملف المحدد ليس صورة.");
-    return;
-  }
-
+  if(!file.type.startsWith("image/"))return status("الملف ليس صورة.","error");
+  if(file.size>20*1024*1024)return status("الصورة كبيرة جداً.","error");
   const url=URL.createObjectURL(file);
-  const preview=document.getElementById("emoji-preview");
-
-  preview.onload=()=>{
-    preview.classList.remove("hidden");
-    URL.revokeObjectURL(url);
-  };
-  preview.onerror=()=>{
-    showStatus("تعذر قراءة الصورة.");
-    URL.revokeObjectURL(url);
-  };
-  preview.src=url;
-
-  const image=new Image();
-  image.onload=()=>{
-    emojiImage=image;
-    showStatus("تم تحميل الصورة.");
-  };
-  image.onerror=()=>showStatus("تعذر تحميل الصورة.");
-  image.src=preview.src;
+  const img=$("emoji-preview");
+  img.onload=()=>{img.classList.remove("hidden");URL.revokeObjectURL(url)};
+  img.onerror=()=>{status("تعذر قراءة الصورة.","error");URL.revokeObjectURL(url)};
+  img.src=url;
+  currentImage=new Image();
+  currentImage.onload=()=>status("تم تحميل الصورة.","success");
+  currentImage.onerror=()=>status("تعذر تحميل الصورة.","error");
+  currentImage.src=img.src;
 }
 
-function createEmojiArt(){
-  if(!emojiImage){
-    showStatus("اختر صورة أولاً.");
-    return;
-  }
-
-  const width=Number(document.getElementById("emoji-width").value);
-  const style=document.getElementById("emoji-style").value;
-
-  const ratio=emojiImage.height/emojiImage.width;
-  const height=Math.max(1,Math.round(width*ratio*0.5));
-
+function makeEmoji(){
+  if(!currentImage)return status("اختر صورة أولاً.","error");
+  const width=Number($("emoji-width").value);
+  const height=Math.max(1,Math.round(width*currentImage.height/currentImage.width*.48));
   const canvas=document.createElement("canvas");
-  canvas.width=width;
-  canvas.height=height;
-
+  canvas.width=width;canvas.height=height;
   const ctx=canvas.getContext("2d",{willReadFrequently:true});
-  ctx.drawImage(emojiImage,0,0,width,height);
-
-  const pixels=ctx.getImageData(0,0,width,height).data;
+  ctx.drawImage(currentImage,0,0,width,height);
+  const data=ctx.getImageData(0,0,width,height).data;
 
   const palettes={
-    squares:[
-      [0,0,0,"⬛"],[255,255,255,"⬜"],
-      [255,0,0,"🟥"],[255,128,0,"🟧"],
-      [255,220,0,"🟨"],[0,180,0,"🟩"],
-      [0,120,255,"🟦"],[150,50,200,"🟪"],
-      [140,85,40,"🟫"]
-    ],
-    faces:[
-      [255,220,150,"😀"],[255,190,100,"😃"],
-      [255,130,100,"😡"],[255,220,0,"😎"],
-      [150,220,120,"🤢"],[120,180,255,"🥶"],
-      [180,130,220,"😈"],[230,180,190,"🥰"],
-      [80,80,80,"😶"]
-    ],
-    nature:[
-      [0,100,0,"🌳"],[0,180,0,"🌿"],
-      [0,150,220,"🌊"],[255,220,0,"🌞"],
-      [255,130,0,"🍊"],[220,50,50,"🍎"],
-      [120,80,40,"🌰"],[180,120,220,"🌸"],
-      [230,230,230,"☁️"]
-    ]
+    blocks:["⬛","⬜","🟥","🟧","🟨","🟩","🟦","🟪","🟫"],
+    faces:["😶","😀","😡","🥰","😎","🥶","🤢","😈","😃"],
+    nature:["🌑","☁️","🍎","🍊","🌞","🌳","🌊","🌸","🌰"]
   };
-
-  const palette=palettes[style];
+  const colors=[
+    [25,25,25],[240,240,240],[220,35,45],[245,130,25],
+    [245,220,30],[30,160,70],[35,110,220],[140,65,190],[125,80,45]
+  ];
+  const palette=palettes[$("emoji-style").value];
   let output="";
-
   for(let y=0;y<height;y++){
     for(let x=0;x<width;x++){
-      const index=(y*width+x)*4;
-      const r=pixels[index];
-      const g=pixels[index+1];
-      const b=pixels[index+2];
-      const alpha=pixels[index+3]/255;
-
-      if(alpha<0.1){
-        output+="  ";
-        continue;
+      const i=(y*width+x)*4;
+      const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+      if(a<30){output+="⬛";continue}
+      let best=Infinity,chosen=0;
+      for(let k=0;k<colors.length;k++){
+        const c=colors[k];
+        const d=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2;
+        if(d<best){best=d;chosen=k}
       }
-
-      let best=Infinity;
-      let chosen=palette[0][3];
-
-      for(const color of palette){
-        const distance=
-          (r-color[0])**2+
-          (g-color[1])**2+
-          (b-color[2])**2;
-
-        if(distance<best){
-          best=distance;
-          chosen=color[3];
-        }
-      }
-      output+=chosen;
+      output+=palette[chosen];
     }
     output+="\n";
   }
-
-  emojiCanvas=output;
-  const result=document.getElementById("emoji-result");
-  result.innerHTML="";
+  emojiText=output;
+  const box=$("emoji-result");
+  box.innerHTML="";
   const pre=document.createElement("pre");
-  pre.className="emoji-output";
+  pre.className="emoji-result";
   pre.textContent=output;
-  result.appendChild(pre);
-
-  showStatus("تم تحويل الصورة إلى إيموجي.");
-  logAction("تحويل صورة إلى إيموجي",width+" × "+height);
+  box.appendChild(pre);
+  status("تم التحويل. يمكنك نسخ النتيجة.","success");
+}
+function copyEmoji(){
+  if(!emojiText)return status("حوّل صورة أولاً.","error");
+  copyText(emojiText);
 }
 
-function copyEmojiArt(){
-  if(!emojiCanvas){
-    showStatus("حوّل صورة أولاً.");
-    return;
-  }
-  copyText(emojiCanvas);
-}
+/* JSON */
 
-/* أدوات الشبكة */
-
-function ipPage(){
+function pageJSON(){
 return `
 <div class="panel">
-<h2>🌐 فحص عنوان IP</h2>
-<label>عنوان IP</label>
-<input id="ip-value" placeholder="مثال: 8.8.8.8">
-<button class="action" onclick="runAPI('ip','ip-value','ip-result')">فحص العنوان</button>
-<div id="ip-result" class="result">بانتظار الإدخال...</div>
+<h2>{ } محرر JSON</h2>
+<p class="description">تحقق من صحة JSON، أو نسّقه، أو قلل حجمه.</p>
+<label>بيانات JSON</label>
+<textarea id="json-input" placeholder='{"name":"NOX","version":4}'></textarea>
+<div class="btn-row">
+<button class="btn" onclick="processJSON('pretty')">تنسيق</button>
+<button class="btn secondary" onclick="processJSON('minify')">تصغير</button>
+<button class="btn secondary" onclick="processJSON('validate')">تحقق</button>
+</div>
+<label>النتيجة</label>
+<textarea id="json-output" readonly></textarea>
+<button class="btn secondary full" onclick="copyText($('json-output').value)">نسخ النتيجة</button>
+<div id="tool-status" class="status"></div>
 </div>`;
 }
-
-function dnsPage(){
-return `
-<div class="panel">
-<h2>🔗 فحص DNS</h2>
-<label>اسم النطاق</label>
-<input id="dns-value" placeholder="example.com">
-<button class="action" onclick="runAPI('dns','dns-value','dns-result')">فحص DNS</button>
-<div id="dns-result" class="result">بانتظار الإدخال...</div>
-</div>`;
-}
-
-function domainPage(){
-return `
-<div class="panel">
-<h2>🔎 معلومات النطاق</h2>
-<label>اسم النطاق</label>
-<input id="domain-value" placeholder="example.com">
-<button class="action" onclick="runAPI('domain','domain-value','domain-result')">عرض المعلومات</button>
-<div id="domain-result" class="result">بانتظار الإدخال...</div>
-</div>`;
-}
-
-async function runAPI(endpoint,inputId,resultId){
-  const value=document.getElementById(inputId).value.trim();
-  const result=document.getElementById(resultId);
-
-  if(!value){
-    result.textContent="أدخل قيمة أولاً.";
-    return;
-  }
-
-  result.textContent="جارٍ الاتصال...";
+function processJSON(mode){
+  const input=$("json-input").value;
   try{
-    const response=await fetch("/api/"+endpoint,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({ip:value,domain:value})
-    });
-
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"فشل الطلب");
-
-    result.textContent=JSON.stringify(data,null,2);
-    logAction("أداة "+endpoint,value);
-  }catch(error){
-    result.textContent="تعذر إكمال الطلب: "+error.message;
+    const parsed=JSON.parse(input);
+    $("json-output").value=mode==="pretty"?JSON.stringify(parsed,null,2):
+      mode==="minify"?JSON.stringify(parsed):"JSON صحيح.";
+    status("تمت العملية بنجاح.","success");
+  }catch(e){
+    $("json-output").value="";
+    status("خطأ في JSON: "+e.message,"error");
   }
-}
-
-/* فحص كلمة المرور */
-
-function passwordPage(){
-return `
-<div class="panel">
-<h2>🛡️ فحص كلمة المرور</h2>
-<p class="muted">يتم الفحص داخل المتصفح ولا تُرسل كلمة المرور إلى الخادم.</p>
-<label>كلمة المرور</label>
-<input id="pw-value" type="password" placeholder="اكتب كلمة المرور">
-<button class="action" onclick="checkPassword()">فحص القوة</button>
-<div id="pw-result" class="result">بانتظار الإدخال...</div>
-</div>`;
-}
-
-function checkPassword(){
-  const value=document.getElementById("pw-value").value;
-  const result=document.getElementById("pw-result");
-
-  if(!value){
-    result.textContent="أدخل كلمة المرور.";
-    return;
-  }
-
-  let score=0;
-  if(value.length>=8)score++;
-  if(value.length>=12)score++;
-  if(/[a-z]/.test(value)&&/[A-Z]/.test(value))score++;
-  if(/[0-9]/.test(value))score++;
-  if(/[^a-zA-Z0-9]/.test(value))score++;
-
-  const labels=["ضعيفة جداً","ضعيفة","متوسطة","جيدة","قوية","قوية جداً"];
-  result.textContent="النتيجة: "+labels[score]+"\nعدد الأحرف: "+value.length+
-  "\nهذا تقييم مبدئي وليس ضماناً لأمان كلمة المرور.";
-  logAction("فحص كلمة المرور",labels[score]);
 }
 
 /* Base64 */
 
-function base64Page(){
+function pageBase64(){
 return `
 <div class="panel">
 <h2>🔐 Base64</h2>
-<label>النص</label>
-<textarea id="b64-input" placeholder="اكتب النص هنا..."></textarea>
-<div class="actions">
-<button class="action" onclick="convertBase64(true)">تشفير</button>
-<button class="action secondary" onclick="convertBase64(false)">فك الترميز</button>
+<p class="description">تحويل النص إلى Base64 أو فك ترميزه مع دعم العربية.</p>
+<label>النص الأصلي</label>
+<textarea id="base-input" placeholder="اكتب النص هنا..."></textarea>
+<div class="btn-row">
+<button class="btn" onclick="baseConvert(true)">تشفير</button>
+<button class="btn secondary" onclick="baseConvert(false)">فك الترميز</button>
 </div>
 <label>النتيجة</label>
-<textarea id="b64-output" readonly></textarea>
-<button class="action secondary" onclick="copyText(document.getElementById('b64-output').value)">نسخ النتيجة</button>
+<textarea id="base-output" readonly></textarea>
+<button class="btn secondary full" onclick="copyText($('base-output').value)">نسخ النتيجة</button>
+<div id="tool-status" class="status"></div>
 </div>`;
 }
-
-function convertBase64(encode){
-  const input=document.getElementById("b64-input").value;
-  const output=document.getElementById("b64-output");
-
+function baseConvert(encode){
   try{
-    output.value=encode
+    const input=$("base-input").value;
+    $("base-output").value=encode
       ?btoa(unescape(encodeURIComponent(input)))
       :decodeURIComponent(escape(atob(input.trim())));
-    logAction("Base64",encode?"تشفير":"فك ترميز");
+    status("اكتملت العملية.","success");
+  }catch(e){status("النص غير صالح لهذه العملية.","error")}
+}
+
+/* أدوات النصوص */
+
+function pageText(){
+return `
+<div class="panel">
+<h2>📝 أدوات النصوص</h2>
+<label>اكتب أو الصق النص</label>
+<textarea id="text-input" oninput="analyzeText()" placeholder="اكتب النص هنا..."></textarea>
+<div class="grid-two" style="margin-top:12px">
+<div class="metric"><small>الأحرف</small><strong id="char-count">0</strong></div>
+<div class="metric"><small>الكلمات</small><strong id="word-count">0</strong></div>
+<div class="metric"><small>الأسطر</small><strong id="line-count">0</strong></div>
+<div class="metric"><small>الأحرف دون مسافات</small><strong id="no-space-count">0</strong></div>
+</div>
+<div class="btn-row">
+<button class="btn" onclick="cleanText('trim')">تنظيف الفراغات</button>
+<button class="btn secondary" onclick="cleanText('lines')">حذف الأسطر الفارغة</button>
+</div>
+<button class="btn secondary full" onclick="copyText($('text-input').value)">نسخ النص</button>
+<div id="tool-status" class="status"></div>
+</div>`;
+}
+function analyzeText(){
+  const v=$("text-input").value;
+  $("char-count").textContent=v.length;
+  $("word-count").textContent=(v.trim().match(/\S+/g)||[]).length;
+  $("line-count").textContent=v?v.split(/\r\n|\r|\n/).length:0;
+  $("no-space-count").textContent=v.replace(/\s/g,"").length;
+}
+function cleanText(mode){
+  const el=$("text-input");
+  el.value=mode==="trim"?el.value.trim().replace(/[ \t]+/g," "):
+    el.value.split(/\r\n|\r|\n/).filter(x=>x.trim()).join("\n");
+  analyzeText();
+  status("تم تنظيف النص.","success");
+}
+
+/* فحص كلمة المرور */
+
+function pagePassword(){
+return `
+<div class="panel">
+<h2>🛡️ فحص كلمة المرور</h2>
+<p class="description">يعمل محلياً على جهازك. لا تدخل كلمة مرور تستخدمها لحساب حقيقي إذا كنت لا تريد عرضها على الشاشة.</p>
+<label>كلمة المرور</label>
+<input id="pw-input" type="password" placeholder="اكتب كلمة للاختبار" oninput="checkPassword()">
+<div class="progress"><span id="pw-bar"></span></div>
+<div id="pw-result" class="result">أدخل نصاً لبدء التقييم.</div>
+<button class="btn secondary full" onclick="togglePassword()">إظهار / إخفاء</button>
+</div>`;
+}
+function checkPassword(){
+  const v=$("pw-input").value;
+  let score=0;
+  if(v.length>=8)score++;
+  if(v.length>=12)score++;
+  if(/[a-z]/.test(v)&&/[A-Z]/.test(v))score++;
+  if(/[0-9]/.test(v))score++;
+  if(/[^a-zA-Z0-9]/.test(v))score++;
+  const names=["ضعيفة جداً","ضعيفة","متوسطة","جيدة","قوية","قوية جداً"];
+  $("pw-bar").style.width=(score/5*100)+"%";
+  $("pw-result").textContent=v?"التقييم: "+names[score]+"\nالطول: "+v.length+" حرف\nهذا تقدير مبسط وليس اختباراً أمنياً شاملاً.":"أدخل نصاً لبدء التقييم.";
+}
+function togglePassword(){
+  const el=$("pw-input");
+  el.type=el.type==="password"?"text":"password";
+}
+
+/* أدوات الشبكة */
+
+function pageNetwork(type){
+  const data={
+    ip:{title:"🌐 فحص عنوان IP",label:"عنوان IP عام",placeholder:"8.8.8.8",button:"فحص العنوان"},
+    dns:{title:"🔗 فحص DNS",label:"اسم النطاق",placeholder:"example.com",button:"فحص سجلات DNS"},
+    domain:{title:"🔎 معلومات النطاق",label:"اسم النطاق",placeholder:"example.com",button:"عرض معلومات النطاق"}
+  }[type];
+  return `
+  <div class="panel">
+  <h2>${data.title}</h2>
+  <p class="description">يرسل الاستعلام إلى خدمة API الخاصة بمشروعك.</p>
+  <label>${data.label}</label>
+  <input id="network-input" placeholder="${data.placeholder}">
+  <button class="btn full" onclick="runNetwork('${type}')">${data.button}</button>
+  <div id="tool-status" class="status"></div>
+  <div id="network-result" class="result">بانتظار الإدخال...</div>
+  </div>`;
+}
+async function runNetwork(type){
+  const value=$("network-input").value.trim();
+  if(!value)return status("أدخل قيمة أولاً.","error");
+  status("جارٍ الاتصال بالخدمة...");
+  $("network-result").textContent="جارٍ التحميل...";
+  try{
+    const response=await fetch("/api/"+type,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ip:value,domain:value})
+    });
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||"HTTP "+response.status);
+    $("network-result").textContent=JSON.stringify(data,null,2);
+    status("اكتمل الاستعلام.","success");
   }catch(e){
-    output.value="النص غير صالح.";
+    $("network-result").textContent="تعذر تنفيذ الاستعلام.\n"+e.message;
+    status("فشل الاتصال. تحقق من إعدادات API والنشر.","error");
   }
 }
 
 /* HTML */
 
-function htmlPage(){
+function pageHTML(){
 return `
 <div class="panel">
-<h2>💻 منشئ HTML</h2>
-<label>اكتب كود HTML</label>
-<textarea id="html-code" style="min-height:230px" placeholder="اكتب كود HTML هنا..."></textarea>
-<button class="action" onclick="previewHTML()">معاينة الصفحة</button>
-<button class="action secondary" onclick="downloadHTML()">تنزيل ملف HTML</button>
+<h2>💻 معاينة HTML</h2>
+<p class="description">اكتب HTML وشاهد معاينة معزولة داخل المتصفح.</p>
+<label>الكود</label>
+<textarea id="html-input" style="min-height:220px" placeholder="<!DOCTYPE html>"></textarea>
+<button class="btn full" onclick="previewHTML()">معاينة</button>
+<button class="btn secondary full" onclick="downloadHTML()">تنزيل HTML</button>
+<div id="tool-status" class="status"></div>
 </div>
 <div class="panel">
-<strong>المعاينة</strong>
-<iframe id="html-preview" sandbox="" style="width:100%;height:300px;background:white;border:0;margin-top:12px;border-radius:7px"></iframe>
+<h3>المعاينة</h3>
+<iframe id="html-frame" sandbox="" title="معاينة HTML" style="width:100%;height:350px;background:white;border:0;border-radius:9px"></iframe>
 </div>`;
 }
-
 function previewHTML(){
-  const code=document.getElementById("html-code").value;
-  document.getElementById("html-preview").srcdoc=code;
-  logAction("معاينة HTML","تم إنشاء المعاينة");
+  $("html-frame").srcdoc=$("html-input").value;
+  status("تم تحديث المعاينة. السكربتات معطلة داخلها لأسباب أمنية.","success");
 }
-
 function downloadHTML(){
-  const code=document.getElementById("html-code").value;
-  const blob=new Blob([code],{type:"text/html"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="nox-page.html";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const blob=new Blob([$("html-input").value],{type:"text/html;charset=utf-8"});
+  downloadBlob(blob,"nox-page.html");
+  status("تم تجهيز ملف HTML.","success");
 }
 
-/* السجل */
+/* سجل العمليات */
 
-function historyPage(){
-  return `
-  <div class="panel">
-  <h2>📋 سجل العمليات</h2>
-  <button class="action danger" onclick="clearHistory()">مسح السجل</button>
-  <div id="history-list"></div>
-  </div>`;
+function pageHistory(){
+return `
+<div class="panel">
+<h2>📋 سجل العمليات</h2>
+<p class="description">آخر الأدوات التي استخدمتها على هذا الجهاز.</p>
+<button class="btn danger full" onclick="clearActivity()">مسح السجل</button>
+<div id="history-list"></div>
+</div>`;
 }
-
 function renderHistory(){
-  try{
-    historyItems=JSON.parse(localStorage.getItem("nox_history")||"[]");
-  }catch(e){historyItems=[];}
-
-  const box=document.getElementById("history-list");
+  const box=$("history-list");
   if(!box)return;
   box.innerHTML="";
-
-  if(!historyItems.length){
-    box.textContent="لا توجد عمليات محفوظة.";
+  if(!activity.length){
+    box.textContent="السجل فارغ.";
     return;
   }
-
-  historyItems.forEach(item=>{
-    const div=document.createElement("div");
-    div.className="result";
-    div.textContent=item.name+" | "+item.date+"\n"+item.value;
-    box.appendChild(div);
+  activity.forEach(item=>{
+    const tool=tools.find(t=>t.id===item.id);
+    if(!tool)return;
+    const row=document.createElement("div");
+    row.className="history-item";
+    row.textContent=tool.name+" — "+item.date;
+    box.appendChild(row);
   });
 }
-
-function clearHistory(){
-  historyItems=[];
-  localStorage.removeItem("nox_history");
+function clearActivity(){
+  activity=[];
+  storage.set("activity",activity);
   renderHistory();
+  renderRecent();
 }
 
 /* الإعدادات */
 
-function settingsPage(){
+function pageSettings(){
 return `
 <div class="panel">
 <h2>⚙️ الإعدادات</h2>
-<p class="muted">NOX HACK — الإصدار 3.0</p>
-<button class="action secondary" onclick="if(confirm('هل تريد مسح سجل العمليات؟')){localStorage.removeItem('nox_history');alert('تم مسح السجل')}">مسح سجل العمليات</button>
+<div class="metric"><small>الإصدار</small><strong>NOX HACK 4.0</strong></div>
+<div class="metric" style="margin-top:9px"><small>التخزين</small><strong>محلي داخل المتصفح</strong></div>
+<p class="description">المفضلة والسجل محفوظان محلياً على هذا الجهاز.</p>
+<button class="btn danger full" onclick="resetLocalData()">إعادة ضبط بيانات الموقع</button>
+<div id="tool-status" class="status"></div>
 </div>`;
 }
+function resetLocalData(){
+  if(!confirm("هل تريد حذف المفضلة وسجل الاستخدام؟"))return;
+  favorites=[];activity=[];
+  storage.set("favorites",favorites);
+  storage.set("activity",activity);
+  renderTools();renderRecent();
+  status("تمت إعادة ضبط البيانات المحلية.","success");
+}
+
+/* بدء التشغيل */
+renderTools();
+renderRecent();
+
 </script>
 </body>
 </html>
