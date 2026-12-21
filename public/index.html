@@ -9,145 +9,73 @@
 
 <style>
 :root{
-  --bg:#09090d;
-  --surface:#111117;
-  --surface2:#181820;
-  --surface3:#20202a;
-  --border:#292936;
-  --text:#f4f2fa;
-  --muted:#92909f;
-  --accent:#9565ff;
-  --accent2:#7043d8;
-  --success:#48c78e;
-  --danger:#ef626c;
-  --radius:13px;
+  --bg:#09090d;--surface:#111117;--surface2:#181820;
+  --surface3:#20202a;--border:#292936;--text:#f4f2fa;
+  --muted:#92909f;--accent:#9565ff;--accent2:#7043d8;
+  --success:#48c78e;--danger:#ef626c;--radius:13px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Consolas,"Courier New",monospace;
-  touch-action:pan-y;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Consolas,"Courier New",monospace;touch-action:pan-y}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--accent);outline-offset:2px
-}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{
-  position:sticky;top:0;z-index:10;
-  height:64px;padding:0 18px;
+  position:sticky;top:0;z-index:10;height:64px;padding:0 18px;
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(12,12,18,.94);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(16px);
+  background:rgba(12,12,18,.94);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px)
 }
 .logo{font-size:22px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--accent)}
 .header-right{display:flex;align-items:center;gap:12px}
 .system-status{font-size:10px;color:var(--success)}
-.icon-button{
-  border:1px solid var(--border);background:var(--surface2);
-  color:var(--text);border-radius:9px;padding:9px 11px;
-}
+.icon-button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;padding:9px 11px}
 main{max-width:1050px;margin:auto;padding:20px 15px 50px}
 .hero{
-  padding:24px 20px;border:1px solid var(--border);
-  border-radius:16px;background:
-  radial-gradient(ellipse at top left,rgba(130,80,240,.19),transparent 60%),
-  linear-gradient(135deg,#15131e,#101016);
-  margin-bottom:18px;
+  padding:24px 20px;border:1px solid var(--border);border-radius:16px;
+  background:radial-gradient(ellipse at top left,rgba(130,80,240,.19),transparent 60%),linear-gradient(135deg,#15131e,#101016);
+  margin-bottom:18px
 }
 .hero-label{font-size:10px;color:#b59aff;letter-spacing:2px}
 .hero h1{font-size:27px;margin:12px 0 8px}
 .hero p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
 .hero-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.stat{
-  background:rgba(255,255,255,.045);border:1px solid #343040;
-  border-radius:9px;padding:9px 12px;font-size:11px;
-}
-.section-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  margin:23px 0 12px;font-size:13px;
-}
+.stat{background:rgba(255,255,255,.045);border:1px solid #343040;border-radius:9px;padding:9px 12px;font-size:11px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px;font-size:13px}
 .section-heading small{color:var(--muted);font-size:10px}
-.search-wrap{position:relative;margin:15px 0}
-.search-wrap input{
-  width:100%;padding:14px 42px 14px 14px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:11px;color:var(--text);
-}
-.search-icon{position:absolute;right:15px;top:13px;color:var(--muted)}
 .categories{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
-.category{
-  flex-shrink:0;background:var(--surface);color:var(--muted);
-  border:1px solid var(--border);padding:9px 13px;border-radius:9px;
-  font-size:11px;
-}
+.category{flex-shrink:0;background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:9px 13px;border-radius:9px;font-size:11px}
 .category.active{background:#29203e;color:#d8c9ff;border-color:#7651bd}
-.tool-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
-}
-.tool-card{
-  min-width:0;text-align:right;padding:14px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;color:var(--text);position:relative;
-  transition:.15s;
-}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tool-card{min-width:0;text-align:right;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text);position:relative;transition:.15s}
 .tool-card:active{transform:scale(.98);background:var(--surface2)}
 .tool-card-top{display:flex;align-items:center;justify-content:space-between}
-.tool-icon{
-  width:39px;height:39px;border-radius:11px;
-  display:grid;place-items:center;font-size:20px;
-  background:#241d35;
-}
-.favorite{
-  border:0;background:transparent;color:#777;font-size:19px;padding:3px;
-}
+.tool-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:#241d35}
+.favorite{border:0;background:transparent;color:#777;font-size:19px;padding:3px}
 .favorite.on{color:#ffca63}
 .tool-card h3{font-size:12px;margin:13px 0 6px}
 .tool-card p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
 .tool-card .tag{font-size:9px;color:#b69aff;margin-top:11px;display:block}
-.empty{
-  color:var(--muted);font-size:12px;text-align:center;
-  padding:25px;border:1px dashed var(--border);border-radius:12px;
-}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:25px;border:1px dashed var(--border);border-radius:12px}
 footer{text-align:center;color:#62606c;font-size:10px;padding:25px}
-#screen{
-  display:none;position:fixed;inset:0;z-index:30;
-  background:var(--bg);overflow-y:auto;
-}
-.screen-header{
-  position:sticky;top:0;z-index:5;
-  display:flex;align-items:center;gap:13px;
-  padding:13px 16px;background:rgba(12,12,18,.96);
-  border-bottom:1px solid var(--border);backdrop-filter:blur(14px);
-}
-.back{
-  color:var(--text);background:var(--surface2);
-  border:1px solid var(--border);padding:9px 13px;border-radius:9px;
-}
+#screen{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
+.screen-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:13px;padding:13px 16px;background:rgba(12,12,18,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.back{color:var(--text);background:var(--surface2);border:1px solid var(--border);padding:9px 13px;border-radius:9px}
 .screen-title{font-size:13px;font-weight:bold}
 .screen-content{max-width:780px;margin:auto;padding:18px 15px 55px}
-.panel{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:16px;margin-bottom:12px;
-}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
 .panel h2{font-size:17px;margin:2px 0 12px}
 .panel h3{font-size:13px;margin:0 0 10px}
 .description{color:var(--muted);font-size:11px;line-height:1.9}
 label{display:block;font-size:11px;color:#b8b5c4;margin:15px 0 7px}
-input,select,textarea{
-  width:100%;padding:12px;background:#0b0b10;
-  color:var(--text);border:1px solid #333340;
-  border-radius:9px;outline:none;min-width:0;
-}
+input,select,textarea{width:100%;padding:12px;background:#0b0b10;color:var(--text);border:1px solid #333340;border-radius:9px;outline:none;min-width:0}
+input[type="checkbox"]{width:auto;accent-color:var(--accent)}
+input[type="color"]{height:43px;padding:4px}
+input[type="range"]{padding:8px 0}
 textarea{min-height:125px;resize:vertical;line-height:1.7}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.btn{
-  border:0;background:var(--accent2);color:white;
-  border-radius:9px;padding:12px 14px;font-size:12px;
-}
+.btn{border:0;background:var(--accent2);color:white;border-radius:9px;padding:12px 14px;font-size:12px}
 .btn.secondary{background:var(--surface3);border:1px solid var(--border)}
 .btn.danger{background:#632c34}
 .btn.success{background:#176a4b}
@@ -157,51 +85,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .status{font-size:11px;color:#b69aff;margin-top:12px;line-height:1.8}
 .status.error{color:var(--danger)}
 .status.success{color:var(--success)}
-.result{
-  background:#09090e;border:1px solid var(--border);
-  border-radius:9px;padding:13px;margin-top:12px;
-  font-size:11px;line-height:1.9;white-space:pre-wrap;
-  overflow-wrap:anywhere;min-height:35px;
-}
-.preview{
-  display:block;max-width:100%;max-height:350px;
-  object-fit:contain;margin:13px auto;border-radius:9px;
-  background:#08080b;
-}
+.result{background:#09090e;border:1px solid var(--border);border-radius:9px;padding:13px;margin-top:12px;font-size:11px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;min-height:35px}
+.preview{display:block;max-width:100%;max-height:350px;object-fit:contain;margin:13px auto;border-radius:9px;background:#08080b}
 .hidden{display:none!important}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.metric{
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:9px;padding:12px;
-}
+.metric{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:12px}
 .metric small{display:block;color:var(--muted);font-size:10px}
 .metric strong{display:block;margin-top:7px;font-size:14px}
 .progress{height:7px;background:#292936;border-radius:10px;overflow:hidden;margin-top:12px}
 .progress span{display:block;height:100%;background:var(--accent);width:0;transition:.2s}
-.emoji-result{
-  direction:ltr;text-align:left;white-space:pre;
-  overflow:auto;font-size:13px;line-height:1.15;
-  background:#08080d;padding:13px;border-radius:9px;
-}
-.history-item{
-  padding:11px 0;border-bottom:1px solid var(--border);
-  font-size:11px;line-height:1.8;
-}
-.history-item:last-child{border:0}
-@media(min-width:650px){
-  .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  main{padding-top:28px}
-  .hero{padding:32px}
-}
-@media(max-width:360px){
-  .tool-grid{grid-template-columns:1fr}
-  .hero h1{font-size:23px}
-}
+.emoji-result{direction:ltr;text-align:left;white-space:pre;overflow:auto;font-size:13px;line-height:1.15;background:#08080d;padding:13px;border-radius:9px}
+.option-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:11px;color:#c5c1d0}
+.option-row label{margin:0}
+.qr-output{display:flex;justify-content:center;align-items:center;min-height:180px;background:#fff;border-radius:10px;padding:15px;margin-top:12px}
+.qr-output canvas,.qr-output img{max-width:100%;height:auto}
+.password-item{display:flex;align-items:center;gap:7px;margin-top:8px;background:#09090e;border:1px solid var(--border);padding:9px;border-radius:9px}
+.password-item code{flex:1;direction:ltr;text-align:left;overflow-wrap:anywhere;font-size:12px;color:#d9ccff}
+.password-item button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:7px;padding:7px;font-size:10px}
+.camera-box{background:#08080d;border-radius:10px;overflow:hidden;margin-top:12px}
+.camera-box video{width:100%;max-height:330px;object-fit:contain;display:block}
+@media(min-width:650px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:28px}.hero{padding:32px}}
+@media(max-width:360px){.tool-grid{grid-template-columns:1fr}.hero h1{font-size:23px}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">NOX<span>.</span>HACK</div>
   <div class="header-right">
@@ -216,16 +124,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
     <h1>مركز أدوات NOX</h1>
     <p>مجموعة أدوات تقنية في مكان واحد. سريعة، عملية، وتعمل مباشرة من المتصفح حيثما أمكن.</p>
     <div class="hero-bottom">
-      <div class="stat">الإصدار 4.0</div>
-      <div class="stat" id="tool-count">الأدوات: 10</div>
+      <div class="stat">الإصدار 5.0</div>
+      <div class="stat" id="tool-count">الأدوات: 0</div>
       <div class="stat">واجهة عربية</div>
     </div>
   </section>
-
-  <div class="search-wrap">
-    <span class="search-icon">⌕</span>
-    <input id="tool-search" placeholder="ابحث عن أداة..." oninput="renderTools()">
-  </div>
 
   <div class="categories" id="categories">
     <button class="category active" data-cat="all" onclick="setCategory('all',this)">الكل</button>
@@ -242,11 +145,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
     <small id="visible-count"></small>
   </div>
   <div class="tool-grid" id="tool-grid"></div>
-
-  <div class="section-heading"><strong>آخر استخدام</strong></div>
-  <div class="panel" id="recent-tools">
-    <div class="description">ستظهر هنا الأدوات التي استخدمتها مؤخراً.</div>
-  </div>
 </main>
 
 <div id="screen">
@@ -259,63 +157,66 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 
 <footer>NOX © 2026 — All Rights Reserved</footer>
 
+<!-- مكتبات QR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
 <script>
 "use strict";
 
-/* إعدادات عامة */
 const $ = id => document.getElementById(id);
+
 const storage = {
   get(key,fallback){
     try{
-      const value=localStorage.getItem("nox4_"+key);
+      const value=localStorage.getItem("nox5_"+key);
       return value===null?fallback:JSON.parse(value);
     }catch(e){return fallback}
   },
   set(key,value){
-    try{localStorage.setItem("nox4_"+key,JSON.stringify(value))}
+    try{localStorage.setItem("nox5_"+key,JSON.stringify(value))}
     catch(e){}
   }
 };
 
 let currentCategory="all";
-let activity=storage.get("activity",[]);
 let favorites=storage.get("favorites",[]);
 let currentImage=null;
 let emojiText="";
+let cameraStream=null;
+let cameraFrame=null;
 
 const tools=[
   {id:"convert",name:"تحويل صيغ الصور",desc:"حوّل الصور بين PNG وJPG وWebP",icon:"🔄",cat:"image",tag:"معالجة محلية"},
   {id:"emoji",name:"الصورة إلى إيموجي",desc:"حوّل صورك إلى لوحة إيموجي قابلة للنسخ",icon:"🎨",cat:"image",tag:"إبداع"},
   {id:"compress",name:"ضغط الصور",desc:"تقليل حجم الصور مع التحكم بالجودة",icon:"🗜️",cat:"image",tag:"تحسين"},
+  {id:"qr",name:"قارئ ومولّد QR",desc:"إنشاء رموز QR وقراءتها من الصور والكاميرا",icon:"▦",cat:"developer",tag:"QR"},
   {id:"json",name:"محرر JSON",desc:"تنسيق JSON والتحقق منه وتصغيره",icon:"{ }",cat:"developer",tag:"للمطورين"},
   {id:"base64",name:"Base64",desc:"تشفير وفك ترميز النصوص",icon:"🔐",cat:"text",tag:"نصوص"},
   {id:"text",name:"أدوات النصوص",desc:"عدد الأحرف والكلمات وتنظيف النص",icon:"📝",cat:"text",tag:"نصوص"},
   {id:"password",name:"فحص كلمة المرور",desc:"تقييم مبدئي لقوة كلمة المرور محلياً",icon:"🛡️",cat:"security",tag:"محلي"},
+  {id:"generator",name:"مولّد كلمات المرور",desc:"إنشاء كلمات مرور مفردة أو متعددة",icon:"🔑",cat:"security",tag:"توليد آمن"},
   {id:"ip",name:"فحص عنوان IP",desc:"معلومات عنوان IP العام عبر API",icon:"🌐",cat:"network",tag:"شبكات"},
   {id:"dns",name:"فحص DNS",desc:"الاستعلام عن سجلات النطاق",icon:"🔗",cat:"network",tag:"شبكات"},
   {id:"domain",name:"معلومات النطاق",desc:"معلومات WHOIS للنطاق",icon:"🔎",cat:"network",tag:"شبكات"},
   {id:"html",name:"معاينة HTML",desc:"اكتب كود HTML وشاهد المعاينة",icon:"💻",cat:"developer",tag:"للمطورين"},
-  {id:"history",name:"سجل العمليات",desc:"عرض آخر استخدامات الأدوات",icon:"📋",cat:"all",tag:"النظام"},
-  {id:"settings",name:"الإعدادات",desc:"إدارة بيانات الموقع المحلية",icon:"⚙️",cat:"all",tag:"النظام"}
+  {id:"settings",name:"الإعدادات",desc:"إدارة المفضلة والبيانات المحلية",icon:"⚙️",cat:"all",tag:"النظام"}
 ];
 
 const titles={
   convert:"تحويل صيغ الصور",emoji:"تحويل الصورة إلى إيموجي",
-  compress:"ضغط الصور",json:"محرر JSON",base64:"Base64",
-  text:"أدوات النصوص",password:"فحص كلمة المرور",
+  compress:"ضغط الصور",qr:"قارئ ومولّد QR",
+  json:"محرر JSON",base64:"Base64",text:"أدوات النصوص",
+  password:"فحص كلمة المرور",generator:"مولّد كلمات المرور",
   ip:"فحص عنوان IP",dns:"فحص DNS",domain:"معلومات النطاق",
-  html:"معاينة HTML",history:"سجل العمليات",settings:"الإعدادات"
+  html:"معاينة HTML",settings:"الإعدادات"
 };
 
 function renderTools(){
-  const query=$("tool-search").value.trim().toLowerCase();
-  const filtered=tools.filter(tool=>{
-    const matchesQuery=(tool.name+" "+tool.desc+" "+tool.id).toLowerCase().includes(query);
-    const matchesCategory=
-      currentCategory==="all"||
-      (currentCategory==="favorites"?favorites.includes(tool.id):tool.cat===currentCategory);
-    return matchesQuery&&matchesCategory;
-  });
+  const filtered=tools.filter(tool=>
+    currentCategory==="all"||
+    (currentCategory==="favorites"?favorites.includes(tool.id):tool.cat===currentCategory)
+  );
 
   $("tool-grid").innerHTML="";
   $("visible-count").textContent=filtered.length+" أداة";
@@ -323,7 +224,7 @@ function renderTools(){
   $("list-title").textContent=currentCategory==="favorites"?"أدواتك المفضلة":"قائمة الأدوات";
 
   if(!filtered.length){
-    $("tool-grid").innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أدوات مطابقة للبحث.</div>';
+    $("tool-grid").innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد أدوات في هذا القسم.</div>';
     return;
   }
 
@@ -375,48 +276,31 @@ function toggleFavorite(id){
   renderTools();
 }
 
-function logUse(id){
-  activity=activity.filter(x=>x.id!==id);
-  activity.unshift({id,date:new Date().toLocaleString("ar-SA")});
-  activity=activity.slice(0,12);
-  storage.set("activity",activity);
-  renderRecent();
-}
-
-function renderRecent(){
-  const box=$("recent-tools");
-  box.innerHTML="";
-  if(!activity.length){
-    box.textContent="ستظهر هنا الأدوات التي استخدمتها مؤخراً.";
-    box.className="panel description";
-    return;
+function stopCamera(){
+  if(cameraFrame)cancelAnimationFrame(cameraFrame);
+  cameraFrame=null;
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
   }
-  box.className="panel";
-  activity.slice(0,5).forEach(item=>{
-    const tool=tools.find(t=>t.id===item.id);
-    if(!tool)return;
-    const row=document.createElement("div");
-    row.className="history-item";
-    row.textContent=tool.icon+"  "+tool.name+" — "+item.date;
-    row.style.cursor="pointer";
-    row.onclick=()=>openTool(item.id);
-    box.appendChild(row);
-  });
+  const video=$("qr-video");
+  if(video)video.srcObject=null;
 }
 
 function openTool(id){
   const tool=tools.find(x=>x.id===id);
   if(!tool)return;
+  stopCamera();
   $("screen-title").textContent=titles[id]||tool.name;
   $("screen-content").innerHTML=renderPage(id);
   $("screen").style.display="block";
   $("home").style.display="none";
   document.body.style.overflow="hidden";
-  logUse(id);
   history.pushState({noxTool:id},"","#"+id);
 }
 
 function showHome(){
+  stopCamera();
   $("screen").style.display="none";
   $("home").style.display="block";
   document.body.style.overflow="";
@@ -424,6 +308,7 @@ function showHome(){
 }
 
 window.addEventListener("popstate",()=>{
+  stopCamera();
   $("screen").style.display="none";
   $("home").style.display="block";
   document.body.style.overflow="";
@@ -461,19 +346,11 @@ function fallbackCopy(text){
 
 function renderPage(id){
   const pages={
-    convert:pageConvert,
-    emoji:pageEmoji,
-    compress:pageCompress,
-    json:pageJSON,
-    base64:pageBase64,
-    text:pageText,
-    password:pagePassword,
-    ip:()=>pageNetwork("ip"),
-    dns:()=>pageNetwork("dns"),
-    domain:()=>pageNetwork("domain"),
-    html:pageHTML,
-    history:pageHistory,
-    settings:pageSettings
+    convert:pageConvert,emoji:pageEmoji,compress:pageCompress,
+    qr:pageQR,json:pageJSON,base64:pageBase64,text:pageText,
+    password:pagePassword,generator:pageGenerator,
+    ip:()=>pageNetwork("ip"),dns:()=>pageNetwork("dns"),
+    domain:()=>pageNetwork("domain"),html:pageHTML,settings:pageSettings
   };
   return pages[id]?pages[id]():"<div class='panel'>الأداة غير موجودة.</div>";
 }
@@ -517,9 +394,7 @@ function loadImage(event){
   const img=$("image-preview");
   img.onload=()=>{
     img.classList.remove("hidden");
-    $("image-info").textContent=
-      "الاسم: "+file.name+"\nالأبعاد: "+img.naturalWidth+" × "+img.naturalHeight+
-      "\nالحجم: "+formatBytes(file.size);
+    $("image-info").textContent="الاسم: "+file.name+"\nالأبعاد: "+img.naturalWidth+" × "+img.naturalHeight+"\nالحجم: "+formatBytes(file.size);
     URL.revokeObjectURL(url);
   };
   img.onerror=()=>{status("تعذر قراءة الصورة.","error");URL.revokeObjectURL(url)};
@@ -542,9 +417,7 @@ async function convertImage(){
     canvas.width=bitmap.width;canvas.height=bitmap.height;
     const ctx=canvas.getContext("2d");
     const format=$("image-format").value;
-    if(format==="image/jpeg"){
-      ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-    }
+    if(format==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)}
     ctx.drawImage(bitmap,0,0);bitmap.close();
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,Number($("image-quality").value)));
     if(!blob)throw Error("فشل إنشاء الصورة.");
@@ -559,15 +432,12 @@ function pageCompress(){
 return `
 <div class="panel">
 <h2>🗜️ ضغط الصور</h2>
-<p class="description">قلل حجم الصورة بتغيير الجودة. استخدم JPG أو WebP للحصول على ملفات أصغر عادةً.</p>
+<p class="description">قلل حجم الصورة بتغيير الجودة.</p>
 <label>اختر الصورة</label>
 <input type="file" id="image-file" accept="image/*" onchange="loadImage(event)">
 <img id="image-preview" class="preview hidden" alt="معاينة">
 <label>الصيغة</label>
-<select id="image-format">
-<option value="image/webp">WebP</option>
-<option value="image/jpeg">JPG</option>
-</select>
+<select id="image-format"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option></select>
 <label>الجودة</label>
 <input id="compress-quality" type="range" min=".2" max="1" step=".05" value=".75" oninput="$('quality-value').textContent=Math.round(this.value*100)+'%'">
 <div class="description" id="quality-value">75%</div>
@@ -591,9 +461,7 @@ async function compressImage(){
     if(!blob)throw Error("فشل الضغط.");
     const ext=format==="image/webp"?"webp":"jpg";
     downloadBlob(blob,"nox-compressed."+ext);
-    $("image-info").textContent="الحجم الأصلي: "+formatBytes(file.size)+
-      "\nالحجم الجديد: "+formatBytes(blob.size)+
-      "\nالتغيير: "+(blob.size<file.size?"تم تقليل الحجم":"لم ينخفض الحجم؛ جرّب جودة أقل.");
+    $("image-info").textContent="الحجم الأصلي: "+formatBytes(file.size)+"\nالحجم الجديد: "+formatBytes(blob.size)+"\n"+(blob.size<file.size?"تم تقليل الحجم":"لم ينخفض الحجم؛ جرّب جودة أقل.");
     status("تم تجهيز الملف.","success");
   }catch(e){status(e.message,"error")}
 }
@@ -612,23 +480,14 @@ function pageEmoji(){
 return `
 <div class="panel">
 <h2>🎨 الصورة إلى إيموجي</h2>
-<p class="description">حوّل الصورة إلى شبكة رموز تعبيرية تقريبية حسب الألوان. الصورة لا تُرفع إلى خادم.</p>
+<p class="description">حوّل الصورة إلى شبكة رموز تعبيرية حسب الألوان. الصورة لا تُرفع إلى خادم.</p>
 <label>اختر صورة</label>
 <input type="file" id="emoji-file" accept="image/*" onchange="loadEmoji(event)">
 <img id="emoji-preview" class="preview hidden" alt="الصورة الأصلية">
 <label>الدقة</label>
-<select id="emoji-width">
-<option value="12">منخفضة وسريعة</option>
-<option value="20" selected>متوسطة</option>
-<option value="30">عالية</option>
-<option value="40">عالية جداً</option>
-</select>
+<select id="emoji-width"><option value="12">منخفضة وسريعة</option><option value="20" selected>متوسطة</option><option value="30">عالية</option><option value="40">عالية جداً</option></select>
 <label>مجموعة الإيموجي</label>
-<select id="emoji-style">
-<option value="blocks">ألوان</option>
-<option value="faces">وجوه</option>
-<option value="nature">طبيعة</option>
-</select>
+<select id="emoji-style"><option value="blocks">ألوان</option><option value="faces">وجوه</option><option value="nature">طبيعة</option></select>
 <button class="btn full" onclick="makeEmoji()">تحويل الصورة</button>
 <div id="tool-status" class="status"></div>
 <div class="result" id="emoji-result">ستظهر النتيجة هنا.</div>
@@ -661,16 +520,12 @@ function makeEmoji(){
   const ctx=canvas.getContext("2d",{willReadFrequently:true});
   ctx.drawImage(currentImage,0,0,width,height);
   const data=ctx.getImageData(0,0,width,height).data;
-
   const palettes={
     blocks:["⬛","⬜","🟥","🟧","🟨","🟩","🟦","🟪","🟫"],
     faces:["😶","😀","😡","🥰","😎","🥶","🤢","😈","😃"],
     nature:["🌑","☁️","🍎","🍊","🌞","🌳","🌊","🌸","🌰"]
   };
-  const colors=[
-    [25,25,25],[240,240,240],[220,35,45],[245,130,25],
-    [245,220,30],[30,160,70],[35,110,220],[140,65,190],[125,80,45]
-  ];
+  const colors=[[25,25,25],[240,240,240],[220,35,45],[245,130,25],[245,220,30],[30,160,70],[35,110,220],[140,65,190],[125,80,45]];
   const palette=palettes[$("emoji-style").value];
   let output="";
   for(let y=0;y<height;y++){
@@ -680,8 +535,7 @@ function makeEmoji(){
       if(a<30){output+="⬛";continue}
       let best=Infinity,chosen=0;
       for(let k=0;k<colors.length;k++){
-        const c=colors[k];
-        const d=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2;
+        const c=colors[k],d=(r-c[0])**2+(g-c[1])**2+(b-c[2])**2;
         if(d<best){best=d;chosen=k}
       }
       output+=palette[chosen];
@@ -692,14 +546,172 @@ function makeEmoji(){
   const box=$("emoji-result");
   box.innerHTML="";
   const pre=document.createElement("pre");
-  pre.className="emoji-result";
-  pre.textContent=output;
+  pre.className="emoji-result";pre.textContent=output;
   box.appendChild(pre);
   status("تم التحويل. يمكنك نسخ النتيجة.","success");
 }
 function copyEmoji(){
   if(!emojiText)return status("حوّل صورة أولاً.","error");
   copyText(emojiText);
+}
+
+/* قارئ ومولّد QR */
+
+function pageQR(){
+return `
+<div class="panel">
+<h2>▦ مولّد QR</h2>
+<p class="description">أنشئ رمز QR للنصوص والروابط، ثم نزّله كصورة PNG.</p>
+<label>النص أو الرابط</label>
+<textarea id="qr-text" placeholder="اكتب النص أو الرابط هنا..." style="min-height:85px"></textarea>
+<div class="grid-two">
+<div><label>لون الرمز</label><input type="color" id="qr-dark" value="#000000"></div>
+<div><label>لون الخلفية</label><input type="color" id="qr-light" value="#ffffff"></div>
+</div>
+<label>حجم الرمز</label>
+<select id="qr-size"><option value="180">صغير</option><option value="256" selected>متوسط</option><option value="360">كبير</option></select>
+<button class="btn full" onclick="generateQR()">إنشاء QR</button>
+<div id="qr-output" class="qr-output hidden"></div>
+<button class="btn secondary full hidden" id="qr-download" onclick="downloadQR()">تنزيل PNG</button>
+<div id="tool-status" class="status"></div>
+</div>
+
+<div class="panel">
+<h2>📷 قراءة QR</h2>
+<p class="description">ارفع صورة تحتوي على رمز QR أو استخدم كاميرا الجهاز.</p>
+<label>رفع صورة QR</label>
+<input type="file" id="qr-file" accept="image/*" onchange="readQRFile(event)">
+<div class="btn-row">
+<button class="btn" onclick="startCamera()">تشغيل الكاميرا</button>
+<button class="btn secondary" onclick="stopCamera()">إيقاف الكاميرا</button>
+</div>
+<div class="camera-box hidden" id="camera-box">
+<video id="qr-video" playsinline muted></video>
+</div>
+<div id="qr-read-result" class="result">ستظهر نتيجة القراءة هنا.</div>
+<button class="btn secondary full" onclick="copyText($('qr-read-result').dataset.value||'')">نسخ النتيجة</button>
+<div id="tool-status" class="status"></div>
+</div>`;
+}
+
+function generateQR(){
+  const text=$("qr-text").value.trim();
+  if(!text)return status("اكتب نصاً أو رابطاً أولاً.","error");
+  if(typeof QRCode==="undefined")return status("تعذر تحميل مكتبة إنشاء QR. تحقق من اتصال الإنترنت.","error");
+
+  const output=$("qr-output");
+  output.innerHTML="";
+  output.classList.remove("hidden");
+  $("qr-download").classList.add("hidden");
+
+  try{
+    new QRCode(output,{
+      text,
+      width:Number($("qr-size").value),
+      height:Number($("qr-size").value),
+      colorDark:$("qr-dark").value,
+      colorLight:$("qr-light").value,
+      correctLevel:QRCode.CorrectLevel.M
+    });
+    $("qr-download").classList.remove("hidden");
+    status("تم إنشاء رمز QR.","success");
+  }catch(e){
+    status("تعذر إنشاء الرمز. جرّب نصاً أقصر.","error");
+  }
+}
+
+function downloadQR(){
+  const output=$("qr-output");
+  const canvas=output.querySelector("canvas");
+  const img=output.querySelector("img");
+  if(canvas){
+    canvas.toBlob(blob=>{
+      if(blob)downloadBlob(blob,"nox-qr.png");
+      else status("تعذر تجهيز الصورة.","error");
+    },"image/png");
+  }else if(img&&img.src){
+    const a=document.createElement("a");
+    a.href=img.src;a.download="nox-qr.png";a.click();
+  }else{
+    status("أنشئ رمز QR أولاً.","error");
+  }
+}
+
+async function readQRFile(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/"))return status("اختر ملف صورة صالحاً.","error");
+  if(typeof jsQR==="undefined")return status("تعذر تحميل قارئ QR. تحقق من اتصال الإنترنت.","error");
+
+  status("جارٍ تحليل الصورة...");
+  try{
+    const bitmap=await createImageBitmap(file);
+    const canvas=document.createElement("canvas");
+    canvas.width=bitmap.width;canvas.height=bitmap.height;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    ctx.drawImage(bitmap,0,0);
+    bitmap.close();
+    const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const code=jsQR(imageData.data,imageData.width,imageData.height);
+    if(!code)throw Error("لم يتم العثور على رمز QR في الصورة.");
+    showQRResult(code.data);
+    status("تمت قراءة الرمز بنجاح.","success");
+  }catch(e){
+    $("qr-read-result").textContent=e.message||"تعذرت قراءة الصورة.";
+    status(e.message||"تعذرت قراءة الصورة.","error");
+  }
+}
+
+function showQRResult(value){
+  const box=$("qr-read-result");
+  box.textContent=value;
+  box.dataset.value=value;
+}
+
+async function startCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    return status("الكاميرا غير متاحة. افتح الموقع عبر HTTPS ومتصفح يدعم الكاميرا.","error");
+  }
+  if(typeof jsQR==="undefined")return status("تعذر تحميل قارئ QR. تحقق من الإنترنت.","error");
+
+  stopCamera();
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"}},
+      audio:false
+    });
+    const video=$("qr-video");
+    $("camera-box").classList.remove("hidden");
+    video.srcObject=cameraStream;
+    await video.play();
+    status("وجّه الكاميرا نحو رمز QR.","success");
+    scanCameraFrame();
+  }catch(e){
+    stopCamera();
+    status("تعذر تشغيل الكاميرا: "+e.message,"error");
+  }
+}
+
+function scanCameraFrame(){
+  const video=$("qr-video");
+  if(!video||!cameraStream||video.readyState<2){
+    if(cameraStream)cameraFrame=requestAnimationFrame(scanCameraFrame);
+    return;
+  }
+  const canvas=document.createElement("canvas");
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const code=jsQR(frame.data,frame.width,frame.height,{inversionAttempts:"attemptBoth"});
+  if(code){
+    showQRResult(code.data);
+    status("تمت قراءة رمز QR من الكاميرا.","success");
+    stopCamera();
+    return;
+  }
+  cameraFrame=requestAnimationFrame(scanCameraFrame);
 }
 
 /* JSON */
@@ -710,7 +722,7 @@ return `
 <h2>{ } محرر JSON</h2>
 <p class="description">تحقق من صحة JSON، أو نسّقه، أو قلل حجمه.</p>
 <label>بيانات JSON</label>
-<textarea id="json-input" placeholder='{"name":"NOX","version":4}'></textarea>
+<textarea id="json-input" placeholder='{"name":"NOX","version":5}'></textarea>
 <div class="btn-row">
 <button class="btn" onclick="processJSON('pretty')">تنسيق</button>
 <button class="btn secondary" onclick="processJSON('minify')">تصغير</button>
@@ -723,11 +735,9 @@ return `
 </div>`;
 }
 function processJSON(mode){
-  const input=$("json-input").value;
   try{
-    const parsed=JSON.parse(input);
-    $("json-output").value=mode==="pretty"?JSON.stringify(parsed,null,2):
-      mode==="minify"?JSON.stringify(parsed):"JSON صحيح.";
+    const parsed=JSON.parse($("json-input").value);
+    $("json-output").value=mode==="pretty"?JSON.stringify(parsed,null,2):mode==="minify"?JSON.stringify(parsed):"JSON صحيح.";
     status("تمت العملية بنجاح.","success");
   }catch(e){
     $("json-output").value="";
@@ -757,9 +767,7 @@ return `
 function baseConvert(encode){
   try{
     const input=$("base-input").value;
-    $("base-output").value=encode
-      ?btoa(unescape(encodeURIComponent(input)))
-      :decodeURIComponent(escape(atob(input.trim())));
+    $("base-output").value=encode?btoa(unescape(encodeURIComponent(input))):decodeURIComponent(escape(atob(input.trim())));
     status("اكتملت العملية.","success");
   }catch(e){status("النص غير صالح لهذه العملية.","error")}
 }
@@ -795,8 +803,7 @@ function analyzeText(){
 }
 function cleanText(mode){
   const el=$("text-input");
-  el.value=mode==="trim"?el.value.trim().replace(/[ \t]+/g," "):
-    el.value.split(/\r\n|\r|\n/).filter(x=>x.trim()).join("\n");
+  el.value=mode==="trim"?el.value.trim().replace(/[ \t]+/g," "):el.value.split(/\r\n|\r|\n/).filter(x=>x.trim()).join("\n");
   analyzeText();
   status("تم تنظيف النص.","success");
 }
@@ -807,7 +814,7 @@ function pagePassword(){
 return `
 <div class="panel">
 <h2>🛡️ فحص كلمة المرور</h2>
-<p class="description">يعمل محلياً على جهازك. لا تدخل كلمة مرور تستخدمها لحساب حقيقي إذا كنت لا تريد عرضها على الشاشة.</p>
+<p class="description">يعمل محلياً على جهازك. هذا تقييم تقريبي وليس اختباراً أمنياً شاملاً.</p>
 <label>كلمة المرور</label>
 <input id="pw-input" type="password" placeholder="اكتب كلمة للاختبار" oninput="checkPassword()">
 <div class="progress"><span id="pw-bar"></span></div>
@@ -830,6 +837,131 @@ function checkPassword(){
 function togglePassword(){
   const el=$("pw-input");
   el.type=el.type==="password"?"text":"password";
+}
+
+/* مولّد كلمات المرور */
+
+function pageGenerator(){
+return `
+<div class="panel">
+<h2>🔑 مولّد كلمات المرور</h2>
+<p class="description">أنشئ كلمات مرور عشوائية محلياً. لا يتم إرسال النتائج إلى أي خادم أو حفظها في سجل الموقع.</p>
+
+<label>طريقة التوليد</label>
+<select id="gen-mode" onchange="toggleGeneratorMode()">
+<option value="single">كلمة واحدة</option>
+<option value="multiple">عدة كلمات</option>
+</select>
+
+<div id="gen-count-wrap" class="hidden">
+<label>عدد كلمات المرور</label>
+<input type="number" id="gen-count" min="2" max="20" value="5">
+</div>
+
+<label>طول كلمة المرور</label>
+<input type="number" id="gen-length" min="8" max="128" value="16">
+
+<div class="option-row"><input type="checkbox" id="gen-upper" checked><label for="gen-upper">أحرف كبيرة A-Z</label></div>
+<div class="option-row"><input type="checkbox" id="gen-lower" checked><label for="gen-lower">أحرف صغيرة a-z</label></div>
+<div class="option-row"><input type="checkbox" id="gen-numbers" checked><label for="gen-numbers">أرقام 0-9</label></div>
+<div class="option-row"><input type="checkbox" id="gen-symbols" checked><label for="gen-symbols">رموز خاصة</label></div>
+<div class="option-row"><input type="checkbox" id="gen-ambiguous"><label for="gen-ambiguous">استبعاد الأحرف المتشابهة مثل O و0 وl و1</label></div>
+
+<button class="btn full" onclick="generatePasswords()">توليد كلمات المرور</button>
+<div id="tool-status" class="status"></div>
+<div id="password-results"></div>
+<button class="btn secondary full hidden" id="copy-all-passwords" onclick="copyAllPasswords()">نسخ جميع النتائج</button>
+</div>`;
+}
+
+function toggleGeneratorMode(){
+  const multiple=$("gen-mode").value==="multiple";
+  $("gen-count-wrap").classList.toggle("hidden",!multiple);
+}
+
+function secureRandomIndex(max){
+  if(!Number.isInteger(max)||max<1||max>256)throw Error("قيمة عشوائية غير صالحة.");
+  const limit=Math.floor(256/max)*max;
+  const bytes=new Uint8Array(1);
+  let value;
+  do{
+    crypto.getRandomValues(bytes);
+    value=bytes[0];
+  }while(value>=limit);
+  return value%max;
+}
+
+function createSecurePassword(length,options){
+  let pool="";
+  if(options.upper)pool+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  if(options.lower)pool+="abcdefghijklmnopqrstuvwxyz";
+  if(options.numbers)pool+="0123456789";
+  if(options.symbols)pool+="!@#$%^&*()-_=+[]{};:,.?";
+
+  if(options.ambiguous)pool=pool.replace(/[O0Il1]/g,"");
+  if(!pool)throw Error("اختر نوعاً واحداً على الأقل من الأحرف.");
+
+  let result="";
+  for(let i=0;i<length;i++){
+    result+=pool[secureRandomIndex(pool.length)];
+  }
+  return result;
+}
+
+let generatedPasswords=[];
+
+function generatePasswords(){
+  if(!window.crypto||!crypto.getRandomValues){
+    return status("متصفحك لا يدعم مولّد العشوائية الآمن.","error");
+  }
+
+  const length=Number($("gen-length").value);
+  const count=$("gen-mode").value==="multiple"?Number($("gen-count").value):1;
+
+  if(!Number.isInteger(length)||length<8||length>128){
+    return status("اجعل طول كلمة المرور بين 8 و128.","error");
+  }
+  if(!Number.isInteger(count)||count<1||count>20){
+    return status("عدد كلمات المرور يجب أن يكون بين 1 و20.","error");
+  }
+
+  const options={
+    upper:$("gen-upper").checked,
+    lower:$("gen-lower").checked,
+    numbers:$("gen-numbers").checked,
+    symbols:$("gen-symbols").checked,
+    ambiguous:$("gen-ambiguous").checked
+  };
+
+  try{
+    generatedPasswords=Array.from({length:count},()=>createSecurePassword(length,options));
+    renderGeneratedPasswords();
+    status("تم توليد "+count+" كلمة مرور بنجاح.","success");
+  }catch(e){
+    status(e.message,"error");
+  }
+}
+
+function renderGeneratedPasswords(){
+  const box=$("password-results");
+  box.innerHTML="";
+  generatedPasswords.forEach((password,index)=>{
+    const row=document.createElement("div");
+    row.className="password-item";
+    const code=document.createElement("code");
+    code.textContent=password;
+    const copy=document.createElement("button");
+    copy.textContent="نسخ";
+    copy.onclick=()=>copyText(password);
+    row.append(code,copy);
+    box.appendChild(row);
+  });
+  $("copy-all-passwords").classList.toggle("hidden",generatedPasswords.length===0);
+}
+
+function copyAllPasswords(){
+  if(!generatedPasswords.length)return status("ولّد كلمات المرور أولاً.","error");
+  copyText(generatedPasswords.join("\n"));
 }
 
 /* أدوات الشبكة */
@@ -900,66 +1032,29 @@ function downloadHTML(){
   status("تم تجهيز ملف HTML.","success");
 }
 
-/* سجل العمليات */
-
-function pageHistory(){
-return `
-<div class="panel">
-<h2>📋 سجل العمليات</h2>
-<p class="description">آخر الأدوات التي استخدمتها على هذا الجهاز.</p>
-<button class="btn danger full" onclick="clearActivity()">مسح السجل</button>
-<div id="history-list"></div>
-</div>`;
-}
-function renderHistory(){
-  const box=$("history-list");
-  if(!box)return;
-  box.innerHTML="";
-  if(!activity.length){
-    box.textContent="السجل فارغ.";
-    return;
-  }
-  activity.forEach(item=>{
-    const tool=tools.find(t=>t.id===item.id);
-    if(!tool)return;
-    const row=document.createElement("div");
-    row.className="history-item";
-    row.textContent=tool.name+" — "+item.date;
-    box.appendChild(row);
-  });
-}
-function clearActivity(){
-  activity=[];
-  storage.set("activity",activity);
-  renderHistory();
-  renderRecent();
-}
-
 /* الإعدادات */
 
 function pageSettings(){
 return `
 <div class="panel">
 <h2>⚙️ الإعدادات</h2>
-<div class="metric"><small>الإصدار</small><strong>NOX HACK 4.0</strong></div>
+<div class="metric"><small>الإصدار</small><strong>NOX HACK 5.0</strong></div>
 <div class="metric" style="margin-top:9px"><small>التخزين</small><strong>محلي داخل المتصفح</strong></div>
-<p class="description">المفضلة والسجل محفوظان محلياً على هذا الجهاز.</p>
-<button class="btn danger full" onclick="resetLocalData()">إعادة ضبط بيانات الموقع</button>
+<p class="description">المفضلة محفوظة محلياً على هذا الجهاز. أدوات QR وكلمات المرور تعمل محلياً قدر الإمكان.</p>
+<button class="btn danger full" onclick="resetLocalData()">إعادة ضبط المفضلة</button>
 <div id="tool-status" class="status"></div>
 </div>`;
 }
 function resetLocalData(){
-  if(!confirm("هل تريد حذف المفضلة وسجل الاستخدام؟"))return;
-  favorites=[];activity=[];
+  if(!confirm("هل تريد حذف قائمة المفضلة؟"))return;
+  favorites=[];
   storage.set("favorites",favorites);
-  storage.set("activity",activity);
-  renderTools();renderRecent();
-  status("تمت إعادة ضبط البيانات المحلية.","success");
+  renderTools();
+  status("تمت إعادة ضبط المفضلة.","success");
 }
 
 /* بدء التشغيل */
 renderTools();
-renderRecent();
 
 </script>
 </body>
